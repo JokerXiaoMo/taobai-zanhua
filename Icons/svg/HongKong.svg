@@ -1,23 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
   <defs>
-    <clipPath id="flag-clip">
-      <rect x="1" y="1" width="46" height="46" rx="13"/>
-    </clipPath>
     <clipPath id="flag-face">
-      <rect x="4" y="10.667" width="40" height="26.667" rx="3"/>
+      <rect x="2" y="9.333" width="44" height="29.333" rx="4"/>
     </clipPath>
-    <linearGradient id="flag-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FDECEE"/>
-      <stop offset="1" stop-color="#F6DCE1"/>
-    </linearGradient>
   </defs>
-  <!-- 圆角方形底：浅色调承托，使旗面留白部分不显空 -->
-  <g clip-path="url(#flag-clip)">
-    <rect x="1" y="1" width="46" height="46" fill="url(#flag-bg)"/>
-  </g>
-  <!-- 旗面：按 紫荆花区旗 · 3:2 比例 等比绘制，水平居中 -->
+  <!-- 旗面：紫荆花区旗 · 3:2 比例，等比绘制并水平居中 -->
   <g clip-path="url(#flag-face)">
-    <g transform="translate(4 10.667) scale(0.667)">
+    <g transform="translate(2 9.333) scale(0.733)">
     <rect x="0" y="0" width="60" height="40" fill="#EE1C25"/>
     <!-- 白色紫荆花：五片花瓣绕中心 (30,20) 等分，花瓣尖端朝外 -->
     <g transform="rotate(-90 30 20) translate(30 20) rotate(6)"><path d="M0 -0.5 C3.8 -1.4 5.0 -6.0 3.8 -9.7 C3.1 -12.0 1.5 -13.3 0 -12.9 C-1.5 -13.3 -3.1 -12.0 -3.8 -9.7 C-5.0 -6.0 -3.8 -1.4 0 -0.5 Z" fill="#FFFFFF"/></g>
@@ -33,6 +22,6 @@
     <path d="M25.661 18.068 L24.757 17.973 L24.388 18.803 L24.199 17.914 L23.296 17.819 L24.083 17.365 L23.894 16.477 L24.569 17.085 L25.355 16.631 L24.986 17.46 Z" fill="#EE1C25"/>
     </g>
   </g>
-  <!-- 旗面描边：界定白色旗面边界 -->
-  <rect x="4" y="10.667" width="40" height="26.667" rx="3" fill="none" stroke="#000000" stroke-opacity="0.10" stroke-width="0.6"/>
+  <!-- 极细描边：白色旗面在浅色页面上仍可界定边界 -->
+  <rect x="2" y="9.333" width="44" height="29.333" rx="4" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="0.5"/>
 </svg>

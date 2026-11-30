@@ -1,23 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
   <defs>
-    <clipPath id="flag-clip">
-      <rect x="1" y="1" width="46" height="46" rx="13"/>
-    </clipPath>
     <clipPath id="flag-face">
-      <rect x="4" y="10.667" width="40" height="26.667" rx="3"/>
+      <rect x="2" y="9.333" width="44" height="29.333" rx="4"/>
     </clipPath>
-    <linearGradient id="flag-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FDECEE"/>
-      <stop offset="1" stop-color="#F6DCE1"/>
-    </linearGradient>
   </defs>
-  <!-- 圆角方形底：浅色调承托，使旗面留白部分不显空 -->
-  <g clip-path="url(#flag-clip)">
-    <rect x="1" y="1" width="46" height="46" fill="url(#flag-bg)"/>
-  </g>
-  <!-- 旗面：按 3:2 比例 等比绘制，水平居中 -->
+  <!-- 旗面：3:2 比例，等比绘制并水平居中 -->
   <g clip-path="url(#flag-face)">
-    <g transform="translate(4 10.667) scale(0.667)">
+    <g transform="translate(2 9.333) scale(0.733)">
     <rect x="0" y="0" width="60" height="40" fill="#FFFFFF"/>
     <rect x="0" y="0" width="60" height="20" fill="#EF3340"/>
     <!-- 白色新月：外圆减内圆 -->
@@ -31,6 +20,6 @@
     <path d="M22.808 8.183 L23.81 8.183 L24.12 7.229 L24.43 8.183 L25.433 8.183 L24.622 8.772 L24.931 9.726 L24.12 9.137 L23.309 9.726 L23.619 8.772 Z" fill="#FFFFFF"/>
     </g>
   </g>
-  <!-- 旗面描边：界定白色旗面边界 -->
-  <rect x="4" y="10.667" width="40" height="26.667" rx="3" fill="none" stroke="#000000" stroke-opacity="0.10" stroke-width="0.6"/>
+  <!-- 极细描边：白色旗面在浅色页面上仍可界定边界 -->
+  <rect x="2" y="9.333" width="44" height="29.333" rx="4" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="0.5"/>
 </svg>
