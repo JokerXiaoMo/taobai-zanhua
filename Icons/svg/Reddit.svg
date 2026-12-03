@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="zbzh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0A8C0"/>
+      <stop offset="1" stop-color="#E58BA8"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#zbzh)"/>
+  <!-- 天线：从头侧伸向右上，末端一小球 -->
+  <path d="M25.4 17.4L30.2 13.2" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="31.2" cy="12.3" r="2.5" fill="#FFFFFF"/>
+  <!-- 头部：实心白圆，小尺寸下轮廓最稳；直径与 Twitter、Spotify 的图形量级对齐 -->
+  <circle cx="24" cy="27" r="10.4" fill="#FFFFFF"/>
+  <!-- 双眼：沿用底色渐变，避免纯白脸上的深色点过重 -->
+  <circle cx="20.4" cy="25.3" r="1.95" fill="url(#zbzh)"/>
+  <circle cx="27.6" cy="25.3" r="1.95" fill="url(#zbzh)"/>
+  <!-- 微笑 -->
+  <path d="M19.6 29.6C21.2 31.9 26.8 31.9 28.4 29.6" fill="none" stroke="url(#zbzh)" stroke-width="1.9" stroke-linecap="round"/>
+</svg>

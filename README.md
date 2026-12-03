@@ -20,7 +20,7 @@
 ## 它想解决的四件事
 
 **一、节点一团乱麻**
-订阅里几十上百个节点，名字长短不一、地区混杂、倍率不明。脚本会按识别规则把它们归入香港 / 日本 / 美国 / 新加坡 / 台湾五个地区，再按倍率与住宅属性单独拆出低倍率、高倍率、家宽三组，剩下的收进「其他节点」。
+订阅里几十上百个节点，名字长短不一、地区混杂、倍率不明。脚本会按识别规则把它们归入香港 / 日本 / 美国 / 新加坡 / 台湾 / 韩国六个地区，再按倍率与住宅属性单独拆出低倍率、高倍率、家宽三组，剩下的收进「其他节点」。
 
 **二、DNS 被机场私有化**
 越来越多机场用私有 DNS 解析自家节点域名，甚至用 hosts 把域名指到回环地址，普通覆写手段直接失效。脚本会接管节点域名的解析路径，避免解析失败或被导向劣质线路。
@@ -61,7 +61,7 @@ Concord 是 [FlClash](https://github.com/chen08209/FlClash) 换用的新内核�
 | 覆写脚本 · 全量 | `Script/mihomoScript.js` | `Script/concordScript.js` | 有自己的机场订阅，希望节点自动归类 |
 | 覆写脚本 · 精简 | `Script/Script.js` | `Script/concordScriptLite.js` | 同上，但只保留常用分流，配置更短 |
 
-两个版本的分组逻辑完全一致，差别只在分流组的数量：全量版 46 个策略组、22 个分流组；精简版 28 个策略组，分流组只保留 Google、AI、Telegram、Steam 与 AdBlock。
+两个版本的分组逻辑完全一致，差别只在分流组的数量：全量版 47 个策略组、23 个分流组；精简版 28 个策略组，分流组只保留 Google、AI、Telegram、Steam 与 AdBlock。
 
 ---
 
@@ -76,15 +76,15 @@ Concord 是 [FlClash](https://github.com/chen08209/FlClash) 换用的新内核�
 | 自动选择 | 按延迟自动测速择优 |
 | 负载均衡 | 多节点按权重分摊 |
 
-**分流组（22 个，可逐个开关）**
+**分流组（23 个，可逐个开关）**
 
-FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · Steam · TikTok · Twitter · Meta · Line · Netflix · Emby · PikPak · Spotify · Crypto · PayPal · Patreon · EHentai · AdBlock
+FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · Steam · TikTok · Twitter · Reddit · Meta · Line · Netflix · Emby · PikPak · Spotify · Crypto · PayPal · Patreon · EHentai · AdBlock
 
-**地区组（5 个）**
+**地区组（6 个，韩国默认不启用）**
 
-香港 · 日本 · 美国 · 新加坡 · 台湾
+香港 · 日本 · 美国 · 新加坡 · 台湾 · 韩国
 
-每个地区组可再分出「XX-自动选择」，也可以把手动选择组隐藏起来，只留下自动档。
+每个地区组可再分出「XX-自动选择」，也可以把手动选择组隐藏起来，只留下自动档。地区组也能单独关闭：关掉之后该地区的节点会并回「其他节点」，不再单独成组。
 
 **倍率与属性组（3 个）**
 
@@ -98,7 +98,7 @@ FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · St
 
 ## 图标体系
 
-全部 40 枚图标为自制，统一 48 × 48 画布。其中 34 枚为符号图标：圆角方形底、桃粉渐变（`#F0A8C0 → #E58BA8`）、白色符号，成组摆放时颜色与造型统一；另有 6 枚地区旗帜（中国、香港、日本、美国、新加坡、台湾）按 3:2 旗帜比例等比绘制：旗面本身即图标，不加底板、不透明留白，统一 44 × 29.33、圆角 4、极细描边界定白底旗面，因此在深色与浅色主题、44 px 与 24 px 各档下都清晰可辨。`Icons/svg/` 下是矢量原件，`Icons/png/` 是对应的 144 × 144 位图，给不认 SVG 的旧客户端兜底。
+全部 42 枚图标为自制，统一 48 × 48 画布。其中 35 枚为符号图标：圆角方形底、桃粉渐变（`#F0A8C0 → #E58BA8`）、白色符号，成组摆放时颜色与造型统一；另有 7 枚地区旗帜（中国、香港、日本、美国、新加坡、台湾、韩国）按 3:2 旗帜比例等比绘制：旗面本身即图标，不加底板、不透明留白，统一 44 × 29.33、圆角 4、极细描边界定白底旗面，因此在深色与浅色主题、44 px 与 24 px 各档下都清晰可辨。`Icons/svg/` 下是矢量原件，`Icons/png/` 是对应的 144 × 144 位图，给不认 SVG 的旧客户端兜底。
 
 <table>
 <tr>
@@ -109,40 +109,44 @@ FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · St
 <td align="center"><img src="Icons/svg/Stack.svg" width="44" alt="漏网之鱼"><br><sub>漏网之鱼</sub></td>
 <td align="center"><img src="Icons/svg/China.svg" width="44" alt="直连"><br><sub>直连</sub></td>
 <td align="center"><img src="Icons/svg/Global.svg" width="44" alt="全局"><br><sub>全局</sub></td>
-<td align="center"><img src="Icons/svg/Server.svg" width="44" alt="自建"><br><sub>自建</sub></td>
 </tr>
 <tr>
+<td align="center"><img src="Icons/svg/Server.svg" width="44" alt="自建"><br><sub>自建</sub></td>
 <td align="center"><img src="Icons/svg/HongKong.svg" width="44" alt="香港"><br><sub>香港</sub></td>
 <td align="center"><img src="Icons/svg/Japan.svg" width="44" alt="日本"><br><sub>日本</sub></td>
 <td align="center"><img src="Icons/svg/America.svg" width="44" alt="美国"><br><sub>美国</sub></td>
 <td align="center"><img src="Icons/svg/Singapore.svg" width="44" alt="新加坡"><br><sub>新加坡</sub></td>
 <td align="center"><img src="Icons/svg/Taiwan.svg" width="44" alt="台湾"><br><sub>台湾</sub></td>
 <td align="center"><img src="Icons/svg/WorldMap.svg" width="44" alt="其他节点"><br><sub>其他节点</sub></td>
-<td align="center"><img src="Icons/svg/Available.svg" width="44" alt="低倍率"><br><sub>低倍率</sub></td>
-<td align="center"><img src="Icons/svg/Airport.svg" width="44" alt="高倍率"><br><sub>高倍率</sub></td>
 </tr>
 <tr>
+<td align="center"><img src="Icons/svg/Korea.svg" width="44" alt="韩国"><br><sub>韩国</sub></td>
+<td align="center"><img src="Icons/svg/Available.svg" width="44" alt="低倍率"><br><sub>低倍率</sub></td>
+<td align="center"><img src="Icons/svg/Airport.svg" width="44" alt="高倍率"><br><sub>高倍率</sub></td>
 <td align="center"><img src="Icons/svg/Home.svg" width="44" alt="家宽"><br><sub>家宽</sub></td>
 <td align="center"><img src="Icons/svg/Bypass.svg" width="44" alt="链式落地"><br><sub>链式落地</sub></td>
 <td align="center"><img src="Icons/svg/YouTube.svg" width="44" alt="YouTube"><br><sub>YouTube</sub></td>
 <td align="center"><img src="Icons/svg/Google.svg" width="44" alt="Google"><br><sub>Google</sub></td>
+</tr>
+<tr>
 <td align="center"><img src="Icons/svg/OpenAI.svg" width="44" alt="AI"><br><sub>AI</sub></td>
 <td align="center"><img src="Icons/svg/GitHub.svg" width="44" alt="GitHub"><br><sub>GitHub</sub></td>
 <td align="center"><img src="Icons/svg/Microsoft.svg" width="44" alt="Microsoft"><br><sub>Microsoft</sub></td>
 <td align="center"><img src="Icons/svg/Apple.svg" width="44" alt="Apple"><br><sub>Apple</sub></td>
-</tr>
-<tr>
 <td align="center"><img src="Icons/svg/Telegram.svg" width="44" alt="Telegram"><br><sub>Telegram</sub></td>
 <td align="center"><img src="Icons/svg/Twitter.svg" width="44" alt="Twitter"><br><sub>Twitter</sub></td>
+<td align="center"><img src="Icons/svg/Reddit.svg" width="44" alt="Reddit"><br><sub>Reddit</sub></td>
+</tr>
+<tr>
 <td align="center"><img src="Icons/svg/Meta.svg" width="44" alt="Meta"><br><sub>Meta</sub></td>
 <td align="center"><img src="Icons/svg/Line.svg" width="44" alt="Line"><br><sub>Line</sub></td>
 <td align="center"><img src="Icons/svg/TikTok.svg" width="44" alt="TikTok"><br><sub>TikTok</sub></td>
 <td align="center"><img src="Icons/svg/Steam.svg" width="44" alt="Steam"><br><sub>Steam</sub></td>
 <td align="center"><img src="Icons/svg/Netflix.svg" width="44" alt="Netflix"><br><sub>Netflix</sub></td>
 <td align="center"><img src="Icons/svg/Spotify.svg" width="44" alt="Spotify"><br><sub>Spotify</sub></td>
+<td align="center"><img src="Icons/svg/Emby.svg" width="44" alt="Emby"><br><sub>Emby</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="Icons/svg/Emby.svg" width="44" alt="Emby"><br><sub>Emby</sub></td>
 <td align="center"><img src="Icons/svg/PikPak.svg" width="44" alt="PikPak"><br><sub>PikPak</sub></td>
 <td align="center"><img src="Icons/svg/Fcm.svg" width="44" alt="FCM"><br><sub>FCM</sub></td>
 <td align="center"><img src="Icons/svg/Bitcoin.svg" width="44" alt="加密"><br><sub>加密</sub></td>
@@ -240,7 +244,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 | 代理 IPV6 优先 | 关 | 节点统一走 IPv6（与 IPv4 优先互斥） |
 | 链式代理 | 关 | 自定义节点作为落地，经中转组转发 |
 
-22 个分流组各自也有独立开关，按需关掉不用的即可，规则里对应的条目会一起消失。
+23 个分流组各自也有独立开关，按需关掉不用的即可，规则里对应的条目会一起消失。
 
 ---
 
@@ -249,9 +253,9 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 ```
 .
 ├── Config
-│   ├── mihomoConfig.yaml           mihomo 全量版配置，46 个策略组
+│   ├── mihomoConfig.yaml           mihomo 全量版配置，47 个策略组
 │   ├── mihomoConfigLite.yaml       mihomo 精简版配置，28 个策略组
-│   ├── concordConfig.yaml          Concord 全量版配置，46 个策略组
+│   ├── concordConfig.yaml          Concord 全量版配置，47 个策略组
 │   └── concordConfigLite.yaml      Concord 精简版配置，28 个策略组
 ├── Script
 │   ├── mihomoScript.js             mihomo 全量版覆写脚本
@@ -299,18 +303,18 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 
 ### 哪些内容取自原作者
 
-同步基线为上游提交 [`858e336`](https://github.com/AIsouler/MyClash/commit/858e336f91ef5bdea9df9fe8d80d69e172b49364)（2026-11-18）。除图标外，下列内容全部来自原作者：
+同步基线为上游提交 [`9ad900d`](https://github.com/AIsouler/MyClash/commit/9ad900d0ed83bc9a1cae54831bc6a4df78421ed5)（2026-12-03）。除图标外，下列内容全部来自原作者：
 
 | 路径 | 说明 |
 | --- | --- |
-| `Script/mihomoScript.js`、`Script/Script.js` | 覆写脚本的全部逻辑、注释与配置项。**唯一改动**：`iconBaseUrl` 一行改为指向本仓库图标目录 |
+| `Script/mihomoScript.js`、`Script/Script.js` | 覆写脚本的全部逻辑、注释与配置项。**唯一改动**：「脚本链接」与 `iconBaseUrl` 两行改为指向本仓库 |
 | `Script/concordScript.js`、`Script/concordScriptLite.js` | Concord（FlClash 新内核）版覆写脚本。**唯一改动**：同上 |
-| `Config/mihomoConfig.yaml`、`Config/mihomoConfigLite.yaml` | 成品配置的全部内容。**唯一改动**：各策略组 `icon` 字段改为指向本仓库图标目录 |
+| `Config/mihomoConfig.yaml`、`Config/mihomoConfigLite.yaml` | 成品配置的全部内容。**唯一改动**：各策略组 `icon` 字段与「配置链接」一行改为指向本仓库图标目录 |
 | `Config/concordConfig.yaml`、`Config/concordConfigLite.yaml` | Concord 版成品配置。**唯一改动**：同上 |
-| `Docs/FlClashConcord.md` | FlClash（Concord 内核）使用说明。**唯一改动**：文内链接改为指向本仓库 |
+| `Docs/FlClashConcord.md`、`Docs/DNSProcessingFlow.md` | FlClash（Concord 内核）使用说明、DNS 处理流程说明。**唯一改动**：文内链接改为指向本仓库 |
 | `Rules/` | 随仓库分发的规则文件 |
 | `Test/` | 脚本测试套件 |
-| `.github/workflows/`、`.prettierrc.json` | 自动化流程与工程配置 |
+| `.github/workflows/`、`.prettierrc.json`、`package.json`、`pnpm-*` | 自动化流程与工程配置（含格式化与测试脚本） |
 
 ### 原作者署名与说明的保留情况
 
@@ -326,7 +330,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 
 ## 特别鸣谢
 
-- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 495 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
+- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 508 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
 - 感谢原项目贡献者 **Mugzx**、**litesme**、**Whisht**、**LancelotRar**，以及所有提交 issue、PR 与使用反馈的同学。
 - 感谢原项目致谢过的上游项目：[dahaha-365/YaNet](https://github.com/dahaha-365/YaNet)、[YiXuanZX/rules](https://github.com/YiXuanZX/rules)、[appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)、[Koolson/Qure](https://github.com/Koolson/Qure)。
 - 感谢 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 提供内核，[chen08209/concord](https://github.com/chen08209/concord) 提供 Concord 内核，[appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) 提供图形化管理客户端。
