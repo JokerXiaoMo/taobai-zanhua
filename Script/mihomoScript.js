@@ -403,9 +403,9 @@ const baseGroups = [
   },
 ];
 
+// 仅用于在Bettbox上显示图形化界面
 const regionServiceConfigs = regionDefinitions.map((region) => ({
   name: region.name,
-  baseOption: selectBaseOption,
   icon: region.icon,
   isRegionGroup: true,
 }));
@@ -1228,10 +1228,6 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
     (svc.priority ? priorityRules : functionalRules).push(...(svc.rules || []));
     functionalIpRules.push(...(svc.ipRules || []));
     Object.assign(finalRuleProviders, svc.providers || {});
-  }
-
-  for (const svc of serviceGroupConfigs) {
-    if (!ruleOptionsEnable[svc.name]) continue;
 
     const groupProxies = svc.includeAll
       ? [...allProxiesNames]
@@ -2256,6 +2252,7 @@ function main(config) {
     'strict-route': true,
     'auto-redirect': true,
     'auto-detect-interface': true,
+    'congestion-controller': 'bbr3',
     'dns-hijack': ['any:53', 'tcp://any:53'],
   };
 
