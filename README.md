@@ -336,6 +336,25 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 - 感谢原项目致谢过的上游项目：[dahaha-365/YaNet](https://github.com/dahaha-365/YaNet)、[YiXuanZX/rules](https://github.com/YiXuanZX/rules)、[appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)、[Koolson/Qure](https://github.com/Koolson/Qure)。
 - 感谢 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 提供内核，[chen08209/concord](https://github.com/chen08209/concord) 提供 Concord 内核，[appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) 提供图形化管理客户端。
 
+### 贡献者与致谢名单
+
+感谢以下开源作者的贡献与支持（头像与链接指向各自的 GitHub 主页）：
+
+<table>
+<tr>
+<td align="center" width="12.5%"><a href="https://github.com/JokerXiaoMo"><img src="https://github.com/JokerXiaoMo.png?size=80" width="64" height="64" alt="JokerXiaoMo"><br><sub>JokerXiaoMo</sub></a></td>
+<td align="center" width="12.5%"><a href="https://github.com/AIsouler"><img src="https://github.com/AIsouler.png?size=80" width="64" height="64" alt="AIsouler"><br><sub>AIsouler</sub></a></td>
+<td align="center" width="12.5%"><a href="https://github.com/appshubcc"><img src="https://github.com/appshubcc.png?size=80" width="64" height="64" alt="appshubcc"><br><sub>appshubcc</sub></a></td>
+<td align="center" width="12.5%"><a href="https://github.com/Mugzx"><img src="https://github.com/Mugzx.png?size=80" width="64" height="64" alt="Mugzx"><br><sub>Mugzx</sub></a></td>
+<td align="center" width="12.5%"><a href="https://github.com/Whisht"><img src="https://github.com/Whisht.png?size=80" width="64" height="64" alt="Whisht"><br><sub>Whisht</sub></a></td>
+<td align="center" width="12.5%"><a href="https://github.com/LancelotRar"><img src="https://github.com/LancelotRar.png?size=80" width="64" height="64" alt="LancelotRar"><br><sub>LancelotRar</sub></a></td>
+<td align="center" width="12.5%"><a href="https://github.com/MetaCubeX"><img src="https://github.com/MetaCubeX.png?size=80" width="64" height="64" alt="MetaCubeX"><br><sub>MetaCubeX</sub></a></td>
+<td align="center" width="12.5%"><a href="https://github.com/chen08209"><img src="https://github.com/chen08209.png?size=80" width="64" height="64" alt="chen08209"><br><sub>chen08209</sub></a></td>
+</tr>
+</table>
+
+另感谢 **litesme** 及所有为原项目提交 issue、PR 与使用反馈的同学。
+
 ## 特别说明
 
 1. **用途限定**：本项目仅供个人学习与网络配置管理技术研究使用，不得用于商业用途，不得用于违反所在地法律法规的场景，使用后果由使用者自行承担。
