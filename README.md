@@ -102,58 +102,58 @@ FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · St
 
 <table>
 <tr>
-<td align="center"><img src="Icons/svg/Proxy.svg" width="44" alt="主控"><br><sub>主控</sub></td>
-<td align="center"><img src="Icons/svg/Auto.svg" width="44" alt="自动"><br><sub>自动</sub></td>
-<td align="center"><img src="Icons/svg/Static.svg" width="44" alt="手动"><br><sub>手动</sub></td>
-<td align="center"><img src="Icons/svg/RoundRobin.svg" width="44" alt="负载均衡"><br><sub>负载均衡</sub></td>
-<td align="center"><img src="Icons/svg/Stack.svg" width="44" alt="漏网之鱼"><br><sub>漏网之鱼</sub></td>
-<td align="center"><img src="Icons/svg/China.svg" width="44" alt="直连"><br><sub>直连</sub></td>
-<td align="center"><img src="Icons/svg/Global.svg" width="44" alt="全局"><br><sub>全局</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Proxy.svg" width="44" height="44" alt="主控"><br><sub>主控</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Auto.svg" width="44" height="44" alt="自动"><br><sub>自动</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Static.svg" width="44" height="44" alt="手动"><br><sub>手动</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/RoundRobin.svg" width="44" height="44" alt="负载均衡"><br><sub>负载均衡</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Stack.svg" width="44" height="44" alt="漏网之鱼"><br><sub>漏网之鱼</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/China.svg" width="44" height="44" alt="直连"><br><sub>直连</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Global.svg" width="44" height="44" alt="全局"><br><sub>全局</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="Icons/svg/Server.svg" width="44" alt="自建"><br><sub>自建</sub></td>
-<td align="center"><img src="Icons/svg/HongKong.svg" width="44" alt="香港"><br><sub>香港</sub></td>
-<td align="center"><img src="Icons/svg/Japan.svg" width="44" alt="日本"><br><sub>日本</sub></td>
-<td align="center"><img src="Icons/svg/America.svg" width="44" alt="美国"><br><sub>美国</sub></td>
-<td align="center"><img src="Icons/svg/Singapore.svg" width="44" alt="新加坡"><br><sub>新加坡</sub></td>
-<td align="center"><img src="Icons/svg/Taiwan.svg" width="44" alt="台湾"><br><sub>台湾</sub></td>
-<td align="center"><img src="Icons/svg/WorldMap.svg" width="44" alt="其他节点"><br><sub>其他节点</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Server.svg" width="44" height="44" alt="自建"><br><sub>自建</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/HongKong.svg" width="44" height="44" alt="香港"><br><sub>香港</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Japan.svg" width="44" height="44" alt="日本"><br><sub>日本</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/America.svg" width="44" height="44" alt="美国"><br><sub>美国</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Singapore.svg" width="44" height="44" alt="新加坡"><br><sub>新加坡</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Taiwan.svg" width="44" height="44" alt="台湾"><br><sub>台湾</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/WorldMap.svg" width="44" height="44" alt="其他节点"><br><sub>其他节点</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="Icons/svg/Korea.svg" width="44" alt="韩国"><br><sub>韩国</sub></td>
-<td align="center"><img src="Icons/svg/Available.svg" width="44" alt="低倍率"><br><sub>低倍率</sub></td>
-<td align="center"><img src="Icons/svg/Airport.svg" width="44" alt="高倍率"><br><sub>高倍率</sub></td>
-<td align="center"><img src="Icons/svg/Home.svg" width="44" alt="家宽"><br><sub>家宽</sub></td>
-<td align="center"><img src="Icons/svg/Bypass.svg" width="44" alt="链式落地"><br><sub>链式落地</sub></td>
-<td align="center"><img src="Icons/svg/YouTube.svg" width="44" alt="YouTube"><br><sub>YouTube</sub></td>
-<td align="center"><img src="Icons/svg/Google.svg" width="44" alt="Google"><br><sub>Google</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Korea.svg" width="44" height="44" alt="韩国"><br><sub>韩国</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Available.svg" width="44" height="44" alt="低倍率"><br><sub>低倍率</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Airport.svg" width="44" height="44" alt="高倍率"><br><sub>高倍率</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Home.svg" width="44" height="44" alt="家宽"><br><sub>家宽</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Bypass.svg" width="44" height="44" alt="链式落地"><br><sub>链式落地</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/YouTube.svg" width="44" height="44" alt="YouTube"><br><sub>YouTube</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Google.svg" width="44" height="44" alt="Google"><br><sub>Google</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="Icons/svg/OpenAI.svg" width="44" alt="AI"><br><sub>AI</sub></td>
-<td align="center"><img src="Icons/svg/GitHub.svg" width="44" alt="GitHub"><br><sub>GitHub</sub></td>
-<td align="center"><img src="Icons/svg/Microsoft.svg" width="44" alt="Microsoft"><br><sub>Microsoft</sub></td>
-<td align="center"><img src="Icons/svg/Apple.svg" width="44" alt="Apple"><br><sub>Apple</sub></td>
-<td align="center"><img src="Icons/svg/Telegram.svg" width="44" alt="Telegram"><br><sub>Telegram</sub></td>
-<td align="center"><img src="Icons/svg/Twitter.svg" width="44" alt="Twitter"><br><sub>Twitter</sub></td>
-<td align="center"><img src="Icons/svg/Reddit.svg" width="44" alt="Reddit"><br><sub>Reddit</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/OpenAI.svg" width="44" height="44" alt="AI"><br><sub>AI</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/GitHub.svg" width="44" height="44" alt="GitHub"><br><sub>GitHub</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Microsoft.svg" width="44" height="44" alt="Microsoft"><br><sub>Microsoft</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Apple.svg" width="44" height="44" alt="Apple"><br><sub>Apple</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Telegram.svg" width="44" height="44" alt="Telegram"><br><sub>Telegram</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Twitter.svg" width="44" height="44" alt="Twitter"><br><sub>Twitter</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Reddit.svg" width="44" height="44" alt="Reddit"><br><sub>Reddit</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="Icons/svg/Meta.svg" width="44" alt="Meta"><br><sub>Meta</sub></td>
-<td align="center"><img src="Icons/svg/Line.svg" width="44" alt="Line"><br><sub>Line</sub></td>
-<td align="center"><img src="Icons/svg/TikTok.svg" width="44" alt="TikTok"><br><sub>TikTok</sub></td>
-<td align="center"><img src="Icons/svg/Steam.svg" width="44" alt="Steam"><br><sub>Steam</sub></td>
-<td align="center"><img src="Icons/svg/Netflix.svg" width="44" alt="Netflix"><br><sub>Netflix</sub></td>
-<td align="center"><img src="Icons/svg/Spotify.svg" width="44" alt="Spotify"><br><sub>Spotify</sub></td>
-<td align="center"><img src="Icons/svg/Emby.svg" width="44" alt="Emby"><br><sub>Emby</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Meta.svg" width="44" height="44" alt="Meta"><br><sub>Meta</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Line.svg" width="44" height="44" alt="Line"><br><sub>Line</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/TikTok.svg" width="44" height="44" alt="TikTok"><br><sub>TikTok</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Steam.svg" width="44" height="44" alt="Steam"><br><sub>Steam</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Netflix.svg" width="44" height="44" alt="Netflix"><br><sub>Netflix</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Spotify.svg" width="44" height="44" alt="Spotify"><br><sub>Spotify</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Emby.svg" width="44" height="44" alt="Emby"><br><sub>Emby</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="Icons/svg/PikPak.svg" width="44" alt="PikPak"><br><sub>PikPak</sub></td>
-<td align="center"><img src="Icons/svg/Fcm.svg" width="44" alt="FCM"><br><sub>FCM</sub></td>
-<td align="center"><img src="Icons/svg/Bitcoin.svg" width="44" alt="加密"><br><sub>加密</sub></td>
-<td align="center"><img src="Icons/svg/PayPal.svg" width="44" alt="PayPal"><br><sub>PayPal</sub></td>
-<td align="center"><img src="Icons/svg/Patreon.svg" width="44" alt="Patreon"><br><sub>Patreon</sub></td>
-<td align="center"><img src="Icons/svg/EHentai.svg" width="44" alt="EHentai"><br><sub>EHentai</sub></td>
-<td align="center"><img src="Icons/svg/AdBlock.svg" width="44" alt="广告拦截"><br><sub>广告拦截</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/PikPak.svg" width="44" height="44" alt="PikPak"><br><sub>PikPak</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Fcm.svg" width="44" height="44" alt="FCM"><br><sub>FCM</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Bitcoin.svg" width="44" height="44" alt="加密"><br><sub>加密</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/PayPal.svg" width="44" height="44" alt="PayPal"><br><sub>PayPal</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Patreon.svg" width="44" height="44" alt="Patreon"><br><sub>Patreon</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/EHentai.svg" width="44" height="44" alt="EHentai"><br><sub>EHentai</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/AdBlock.svg" width="44" height="44" alt="广告拦截"><br><sub>广告拦截</sub></td>
 </tr>
 </table>
 
