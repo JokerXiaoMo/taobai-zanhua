@@ -17,18 +17,17 @@ const EXPORT_SUFFIX = `
   matchDomainPattern,
   applyHostsToProxies,
   stripDnsSuffix,
+  isIpAddress,
   simplifyDomainPolicy,
-  getMatchedRegions,
+  getMatchedNodeGroups,
   toMatchableName,
   normalizeProxyName,
   fixDialerProxy,
+  buildCustomGroup,
   ruleOptionsEnable,
-  Compatible_With_Bettbox
-};
-// 仅全量版存在 buildCustomizeGroups，精简版无此函数时保持导出不报错
-if (typeof buildCustomizeGroups !== 'undefined') {
-  module.exports.buildCustomizeGroups = buildCustomizeGroups;
-}`;
+  // concord 版已移除 Bettbox 适配；缺失时导出 null，避免整份脚本加载失败
+  Compatible_With_Bettbox: typeof Compatible_With_Bettbox === 'undefined' ? null : Compatible_With_Bettbox
+};`;
 
 /**
  * 加载指定覆写脚本，返回其导出的符号。

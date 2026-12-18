@@ -7,8 +7,15 @@ const proxyNames = (proxies) => proxies.map((p) => p.name);
 
 /**
  * 集成测试：直接调用 main() 对模拟订阅进行覆写并断言输出。
+ *
+ * 同一套断言由所有脚本共用（mihomo 版 + concord 版），脚本本身只是数据条目。
+ * 引擎/版本的固有差异（是否注册 Bettbox 图形化界面、是否含韩国地区组等）
+ * 只决定「用例是否注册」，不写进断言内部，避免出现 concord 专属副本。
+ *
+ * @param {object} script lib/scripts.js 中的脚本条目（file / label / suites / meta）
  */
-function runIntegrationTests(h, api, fx, loadScript, scriptFile) {
+function runIntegrationTests(h, api, fx, loadScript, script) {
+  const scriptFile = script.file;
   // ---------------- 节点过滤与标准化 ----------------
   h.section('集成测试 · 节点过滤与标准化');
   h.test('节点过滤与标准化：剔除无效节点、保留有效节点并补国旗', () => {
@@ -251,6 +258,13 @@ function runIntegrationTests(h, api, fx, loadScript, scriptFile) {
     const f2 = api.main(fx.hostsMappedSubscription()).dns['fake-ip-filter'];
     h.assert(f2.includes('+.example-apt.com'), '节点 hosts 映射目标域名对应的条目应保留');
     h.assert(!f2.includes('+.unrelated-filter.com'), '与节点无关的条目应被过滤');
+  });
+  h.test('fake-ip-filter 为字符串（非数组）→ 按单条处理，不抛错', () => {
+    const cfg = fx.typicalSubscription();
+    cfg.dns['fake-ip-filter'] = '+.example.com';
+    const f = api.main(cfg).dns['fake-ip-filter'];
+    h.assert(f.includes('+.example.com'), '字符串形式的匹配条目应保留');
+    h.assert(!f.includes('www.unrelated.com'), '字符串形式不产生额外条目');
   });
   h.test('本地监听判定：hosts 改写触发条件与 host/端口匹配', () => {
     const serverOf = (cfg) => api.main(cfg).proxies.find((x) => x.name === '🇭🇰 香港 01 | 中转').server;
@@ -508,6 +522,79 @@ function runIntegrationTests(h, api, fx, loadScript, scriptFile) {
       'https://private.example.org/dns-query?tag=doh.pub',
     ]);
   });
+  // ---------------- dns_test.yaml 七组场景 ----------------
+  const dnsTestServer = (out, name) => out.proxies.find((p) => p.name === name).server;
+  const private1 = 'https://private.example_1.com/dns-query';
+  const private2 = 'https://private.example_2.com/dns-query';
+
+  h.test('dns_test 场景一：存在私有 DNS 且无本地回环 → 私有 DNS 按节点写入 policy', () => {
+    const out = api.main(fx.dnsHostsTestSubscriptions().case1);
+    h.assertEqual(dnsTestServer(out, 'node_1'), 'fake.example_1.com');
+    h.assertEqual(dnsTestServer(out, 'node_2'), 'fake.example_2.com');
+    h.assertEqual(dnsTestServer(out, 'node_3'), 'fake.example_3.com');
+    h.assertDeep(out.dns['proxy-server-nameserver-policy'], {
+      'fake.example_1.com': [private1, private2],
+      'fake.example_2.com': [private1, private2],
+      'fake.example_3.com': [private1, private2],
+    });
+  });
+  h.test('dns_test 场景二：存在本地回环且 hosts 映射节点域名 → 映射域名改写为域名，映射 IP 改写为 IP', () => {
+    const out = api.main(fx.dnsHostsTestSubscriptions().case2);
+    h.assertEqual(dnsTestServer(out, 'node_1'), 'real.example_1.com');
+    h.assertEqual(dnsTestServer(out, 'node_2'), 'real.example_2.com');
+    h.assertEqual(dnsTestServer(out, 'node_3'), '1.2.3.4');
+    h.assert(!('proxy-server-nameserver-policy' in out.dns), '无私有 DNS 时不应生成 policy');
+  });
+  h.test('dns_test 场景三：本地回环触发改写 + hosts 映射 → 改写后域名写入 nameserver 私有 DNS', () => {
+    const out = api.main(fx.dnsHostsTestSubscriptions().case3);
+    h.assertEqual(dnsTestServer(out, 'node_1'), 'real.example_1.com');
+    h.assertEqual(dnsTestServer(out, 'node_2'), 'real.example_2.com');
+    h.assertEqual(dnsTestServer(out, 'node_3'), 'real.example_3.com');
+    h.assertDeep(out.dns['proxy-server-nameserver-policy'], {
+      'real.example_1.com': [private1, private2],
+      'real.example_2.com': [private1, private2],
+      'real.example_3.com': [private1, private2],
+    });
+  });
+  h.test('dns_test 场景四：本地策略 + 远程私有策略 + hosts 映射 → 仅保留非本地私有策略', () => {
+    const out = api.main(fx.dnsHostsTestSubscriptions().case4);
+    h.assertEqual(dnsTestServer(out, 'node_1'), 'real.example_1.com');
+    h.assertEqual(dnsTestServer(out, 'node_2'), 'fake.example_2.com');
+    h.assertEqual(dnsTestServer(out, 'node_3'), 'fake.example_3.com');
+    h.assertDeep(out.dns['proxy-server-nameserver-policy'], {
+      'fake.example_2.com': [private1, private2],
+    });
+  });
+  h.test('dns_test 场景五：psn 与 policy 均指向本地回环 + hosts 映射 → 全部使用 nameserver 私有 DNS', () => {
+    const out = api.main(fx.dnsHostsTestSubscriptions().case5);
+    h.assertEqual(dnsTestServer(out, 'node_1'), 'real.example_1.com');
+    h.assertEqual(dnsTestServer(out, 'node_2'), 'real.example_2.com');
+    h.assertEqual(dnsTestServer(out, 'node_3'), 'real.example_3.com');
+    h.assertDeep(out.dns['proxy-server-nameserver-policy'], {
+      'real.example_1.com': [private1, private2],
+      'real.example_2.com': [private1, private2],
+      'real.example_3.com': [private1, private2],
+    });
+  });
+  h.test('dns_test 场景六：policy 部分节点指向本地回环 → 使用 nameserver 与 psn 合并后的私有 DNS', () => {
+    const out = api.main(fx.dnsHostsTestSubscriptions().case6);
+    h.assertEqual(dnsTestServer(out, 'node_1'), 'real.example_1.com');
+    h.assertEqual(dnsTestServer(out, 'node_2'), 'fake.example_2.com');
+    h.assertEqual(dnsTestServer(out, 'node_3'), 'fake.example_3.com');
+    h.assertDeep(out.dns['proxy-server-nameserver-policy'], {
+      'real.example_1.com': [private2, private1],
+      'fake.example_2.com': [private2, private1],
+      'fake.example_3.com': [private2, private1],
+    });
+  });
+  h.test('dns_test 场景七：仅存在 hosts 映射 → 映射域名改写为域名，映射 IP 改写为 IP', () => {
+    const out = api.main(fx.dnsHostsTestSubscriptions().case7);
+    h.assertEqual(dnsTestServer(out, 'node_1'), 'real.example_1.com');
+    h.assertEqual(dnsTestServer(out, 'node_2'), 'real.example_2.com');
+    h.assertEqual(dnsTestServer(out, 'node_3'), '1.2.3.4');
+    h.assert(!('proxy-server-nameserver-policy' in out.dns), '无私有 DNS 时不应生成 policy');
+  });
+
   h.test('无 dns/hosts 输入时生成默认配置', () => {
     const cfg = fx.typicalSubscription();
     delete cfg.dns;
@@ -602,11 +689,96 @@ function runIntegrationTests(h, api, fx, loadScript, scriptFile) {
     const out = api.main(fx.minimalSubscription());
     const names = out['proxy-groups'].map((g) => g.name);
     const idx = names.indexOf('香港');
+    const autoIdx = names.indexOf('香港-自动选择');
     h.assert(idx >= 0, '应生成香港组');
-    h.assertEqual(names[idx + 1], '香港-自动选择', '自动选择组应紧跟其地区组之后');
+    h.assert(autoIdx > idx, '自动选择组应排在地区组之后');
     h.assert(!names.slice(0, idx).includes('香港-自动选择'), '自动选择组不应排在地区组之前');
     h.assert(groupByName(out['proxy-groups'], '香港').proxies.includes('香港-自动选择'), '地区组应包含自动选择组');
   });
+  // Concord 版地区组额外嵌套 Smart 组（type: smart），按脚本能力决定是否注册用例
+  if (script.meta.smart) {
+    h.test('生成地区智能选择组=true → Smart 组嵌套进地区组并作为默认选中项', () => {
+      const out = api.main(fx.minimalSubscription());
+      const groups = out['proxy-groups'];
+      const names = groups.map((g) => g.name);
+      const idx = names.indexOf('香港');
+      h.assert(idx >= 0, '应生成香港组');
+      h.assertEqual(names[idx + 1], '香港-智能选择', 'Smart 组应紧跟地区组');
+      h.assertEqual(names[idx + 2], '香港-自动选择', '自动选择组应排在 Smart 组之后');
+      h.assertDeep(
+        groupByName(groups, '香港').proxies.slice(0, 2),
+        ['香港-智能选择', '香港-自动选择'],
+        '地区手动选择组应默认选中 Smart 组（排在自动选择之前）',
+      );
+
+      const smart = groupByName(groups, '香港-智能选择');
+      h.assert(smart, '应生成香港-智能选择组');
+      h.assertEqual(smart.type, 'smart', 'Smart 组类型应为 smart');
+      h.assertEqual(smart.url, 'https://www.apple.com/library/test/success.html', 'Smart 组探测 URL 应与其他组一致');
+      h.assertEqual(smart.interval, 600, 'Smart 组 interval 应为 600');
+      h.assertEqual(smart.timeout, 5000, 'Smart 组 timeout 应为 5000');
+      h.assertEqual(smart['max-failed-times'], 3, 'Smart 组 max-failed-times 应为 3');
+      h.assertEqual(smart['empty-fallback'], 'REJECT', 'Smart 组 empty-fallback 应为 REJECT');
+      h.assertEqual(smart.tolerance, 50, 'Smart 组 tolerance 应为 50');
+      h.assertEqual(smart.lazy, true, 'Smart 组 lazy 应为 true');
+      h.assertEqual(smart['exclude-type'], 'DIRECT', 'Smart 组应排除 DIRECT');
+      h.assertEqual(smart.hidden, true, 'Smart 组应隐藏');
+      h.assertEqual(
+        smart.icon,
+        'https://fastly.jsdelivr.net/gh/JokerXiaoMo/taobai-zanhua@main/Icons/svg/Smart.svg',
+        '智能选择组图标应为 Smart.svg',
+      );
+      h.assertDeep(smart.proxies, ['🇭🇰 香港 A'], 'Smart 组成员应只含对应地区节点');
+
+      for (const name of ['日本', '美国', '高倍率节点']) {
+        const base = groupByName(groups, name);
+        h.assert(base.proxies.includes(`${name}-智能选择`), `${name} 应嵌套 ${name}-智能选择组`);
+        h.assertEqual(groupByName(groups, `${name}-智能选择`).type, 'smart', `${name}-智能选择应为 smart 类型`);
+      }
+      const smartNames = groups.filter((g) => g.name.endsWith('-智能选择')).map((g) => g.name);
+      h.assert(smartNames.length > 0, '应生成 Smart 地区组');
+      for (const smartName of smartNames) {
+        const baseName = smartName.slice(0, -'-智能选择'.length);
+        const baseGroup = groupByName(groups, baseName);
+        h.assert(baseGroup.proxies.includes(smartName), `${baseName} 应嵌套 ${smartName}`);
+        h.assertEqual(baseGroup.proxies[0], smartName, `${baseName} 应默认选中 ${smartName}`);
+      }
+    });
+    h.test('生成地区智能选择组=false → 不生成 Smart 组且地区组不含 Smart', () =>
+      withOptions(api, { 生成地区智能选择组: false }, () => {
+        const out = api.main(fx.minimalSubscription());
+        h.assert(!out['proxy-groups'].some((g) => g.name.endsWith('-智能选择')), '不应生成 Smart 组');
+        h.assert(
+          !groupByName(out['proxy-groups'], '香港').proxies.some((name) => name.endsWith('-智能选择')),
+          '地区组不应包含 Smart 组',
+        );
+        h.assert(groupByName(out['proxy-groups'], '香港'), '香港地区组仍应存在');
+        h.assert(groupByName(out['proxy-groups'], '香港-自动选择'), '自动选择组仍应存在');
+        h.assertEqual(
+          groupByName(out['proxy-groups'], '香港').proxies[0],
+          '香港-自动选择',
+          '不生成 Smart 组时地区组应默认选中自动选择',
+        );
+      }),
+    );
+    h.test('仅关闭地区自动选择 → Smart 组仍嵌套进地区手动选择组', () =>
+      withOptions(api, { 生成地区自动选择组: false }, () => {
+        const out = api.main(fx.minimalSubscription());
+        const select = groupByName(out['proxy-groups'], '香港');
+        h.assert(!select.proxies.includes('香港-自动选择'), '地区组不应包含自动选择组');
+        h.assertEqual(select.proxies[0], '香港-智能选择', 'Smart 组应嵌套在地区组首位');
+        h.assert(groupByName(out['proxy-groups'], '香港-智能选择'), 'Smart 组仍应生成');
+      }),
+    );
+    h.test('隐藏地区手动选择组=true → 地区组与嵌套的 Smart / 自动选择组均为 hidden', () =>
+      withOptions(api, { 隐藏地区手动选择组: true }, () => {
+        const out = api.main(fx.minimalSubscription());
+        h.assertEqual(groupByName(out['proxy-groups'], '香港').hidden, true, '地区手动选择组应隐藏');
+        h.assertEqual(groupByName(out['proxy-groups'], '香港-智能选择').hidden, true, 'Smart 组应隐藏');
+        h.assertEqual(groupByName(out['proxy-groups'], '香港-自动选择').hidden, true, '自动选择组应隐藏');
+      }),
+    );
+  }
   h.test('隐藏地区手动选择组=true → 地区组 hidden', () =>
     withOptions(api, { 隐藏地区手动选择组: true }, () => {
       const out = api.main(fx.minimalSubscription());
@@ -648,24 +820,39 @@ function runIntegrationTests(h, api, fx, loadScript, scriptFile) {
       );
     });
   });
-  h.test('地区选项顺序：Bettbox 第一页注册与 ruleOptionsEnable 键顺序', () => {
-    const opts = api.Compatible_With_Bettbox.policyGroupOptions;
-    const regions = ['香港', '日本', '美国', '新加坡', '台湾'];
-    for (const region of regions) {
-      h.assert(opts.includes(region), `${region} 应注册到 Bettbox 第一页`);
-    }
-    h.assert(!opts.includes('其他节点'), '其他节点不应注册开关');
-    for (const name of ['低倍率节点', '高倍率节点', '家宽节点']) {
-      h.assert(!opts.includes(name), `${name} 不应注册到第一页`);
-    }
-    const firstRegion = Math.min(...regions.map((name) => opts.indexOf(name)));
-    h.assert(firstRegion > opts.indexOf('AdBlock'), '地区组应排在分流组之后');
-
+  h.test('地区开关缺省（未配置键）→ 视为关闭，与分流组开关语义一致', () =>
+    withOptions(api, { 香港: undefined }, () => {
+      const out = api.main(fx.typicalSubscription());
+      h.assert(!groupByName(out['proxy-groups'], '香港'), '缺省地区开关不应生成对应地区组');
+      h.assert(
+        groupByName(out['proxy-groups'], '其他节点').proxies.includes('🇭🇰 香港 01 | 中转'),
+        '缺省关闭地区的节点应归入其他节点',
+      );
+    }),
+  );
+  // 开关顺序由脚本自身的 ruleOptionsEnable 决定，与引擎无关，所有脚本共用
+  h.test('地区开关顺序：ruleOptionsEnable 键顺序', () => {
     const keys = Object.keys(api.ruleOptionsEnable);
     const idx = (name) => keys.indexOf(name);
     h.assert(idx('香港') > idx('AdBlock'), '地区开关应排在分流开关之后');
     h.assert(idx('台湾') < idx('极简国内外分流模式'), '地区开关应排在非分流开关之前');
   });
+  // Bettbox 图形化界面的注册顺序：仅仍声明 Compatible_With_Bettbox 的脚本（mihomo 版）适用
+  if (api.Compatible_With_Bettbox) {
+    h.test('Bettbox 第一页注册：地区组排在分流组之后', () => {
+      const opts = api.Compatible_With_Bettbox.policyGroupOptions;
+      const regions = ['香港', '日本', '美国', '新加坡', '台湾'];
+      for (const region of regions) {
+        h.assert(opts.includes(region), `${region} 应注册到 Bettbox 第一页`);
+      }
+      h.assert(!opts.includes('其他节点'), '其他节点不应注册开关');
+      for (const name of ['低倍率节点', '高倍率节点', '家宽节点']) {
+        h.assert(!opts.includes(name), `${name} 不应注册到第一页`);
+      }
+      const firstRegion = Math.min(...regions.map((name) => opts.indexOf(name)));
+      h.assert(firstRegion > opts.indexOf('AdBlock'), '地区组应排在分流组之后');
+    });
+  }
   h.test('地区组全关 → 其他节点、倍率组与家宽组照常生成', () =>
     withOptions(api, { 香港: false, 日本: false, 美国: false, 新加坡: false, 台湾: false }, () => {
       const regions = ['香港', '日本', '美国', '新加坡', '台湾'];
@@ -693,7 +880,8 @@ function runIntegrationTests(h, api, fx, loadScript, scriptFile) {
       h.assert(!('default-selected' in aiOf(out)), '美国地区关闭后不应再写默认选中');
     });
   });
-  if (scriptFile.includes('mihomoScript')) {
+  // 韩国地区组只有全量版定义（精简版无该地区与开关），按脚本声明的地区列表决定是否注册用例
+  if (script.meta.regions.includes('韩国')) {
     h.test('韩国地区组：全量版默认关闭，开启后按节点生成', () => {
       const build = () => {
         const cfg = fx.minimalSubscription();
@@ -786,8 +974,8 @@ function runIntegrationTests(h, api, fx, loadScript, scriptFile) {
     // 注入带 ip-version 的自定义节点，验证其不参与改写
     const customApi = loadScript(scriptFile, (code) =>
       code.replace(
-        'const customizeProxies = [];',
-        `const customizeProxies = [{
+        'const customProxyConfigs = [];',
+        `const customProxyConfigs = [{
           name: '自建独享', type: 'ss', server: 'custom2.example.com', port: 443,
           cipher: 'aes-256-gcm', password: 'x', 'ip-version': 'ipv6-prefer',
         }];`,
@@ -847,8 +1035,8 @@ function runIntegrationTests(h, api, fx, loadScript, scriptFile) {
     // 重新加载脚本并注入自定义节点（与订阅节点“香港 01 | 中转”标准化后重名）
     const customApi = loadScript(scriptFile, (code) =>
       code.replace(
-        'const customizeProxies = [];',
-        `const customizeProxies = [
+        'const customProxyConfigs = [];',
+        `const customProxyConfigs = [
           { name: '香港 01 | 中转', type: 'ss', server: 'custom1.example.com', port: 443, cipher: 'aes-256-gcm', password: 'x' },
           { name: '自建独享', type: 'vmess', server: 'custom2.example.com', port: 443, uuid: 'x', alterId: 0 },
         ];`,
@@ -893,7 +1081,7 @@ function runIntegrationTests(h, api, fx, loadScript, scriptFile) {
   // ---------------- 链式代理 ----------------
   h.section('集成测试 · 链式代理');
   // 注入自定义节点（首个节点自带 dialer-proxy，用于验证覆盖行为；与订阅节点“香港 01 | 中转”标准化后重名）
-  const chainCustomInjection = `const customizeProxies = [
+  const chainCustomInjection = `const customProxyConfigs = [
     { name: '香港 01 | 中转', type: 'ss', server: 'custom1.example.com', port: 443, cipher: 'aes-256-gcm', password: 'x', 'dialer-proxy': '旧中转' },
     { name: '自建独享', type: 'vmess', server: 'custom2.example.com', port: 443, uuid: 'x', alterId: 0 },
     { name: '自建-日本-01', type: 'trojan', server: 'custom3.example.com', port: 443, password: 'x' },
@@ -901,7 +1089,7 @@ function runIntegrationTests(h, api, fx, loadScript, scriptFile) {
 
   h.test('未启用链式代理：自定义节点保持自建- 前缀且 dialer-proxy 不被修改', () => {
     const customApi = loadScript(scriptFile, (code) =>
-      code.replace('const customizeProxies = [];', chainCustomInjection),
+      code.replace('const customProxyConfigs = [];', chainCustomInjection),
     );
     const out = customApi.main(fx.typicalSubscription());
     const n = proxyNames(out.proxies);
@@ -917,7 +1105,7 @@ function runIntegrationTests(h, api, fx, loadScript, scriptFile) {
 
   h.test('启用链式代理：生成链式中转组、自建- 前缀、强制 dialer-proxy', () => {
     const customApi = loadScript(scriptFile, (code) =>
-      code.replace('const customizeProxies = [];', chainCustomInjection),
+      code.replace('const customProxyConfigs = [];', chainCustomInjection),
     );
     withOptions(customApi, { 链式代理: true }, () => {
       const out = customApi.main(fx.typicalSubscription());

@@ -98,61 +98,64 @@ FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · St
 
 ## 图标体系
 
-全部 42 枚图标为自制，统一 48 × 48 画布。其中 35 枚为符号图标：圆角方形底、桃粉渐变（`#F0A8C0 → #E58BA8`）、白色符号，成组摆放时颜色与造型统一；另有 7 枚地区旗帜（中国、香港、日本、美国、新加坡、台湾、韩国）按 3:2 旗帜比例等比绘制：旗面本身即图标，不加底板、不透明留白，统一 44 × 29.33、圆角 4、极细描边界定白底旗面，因此在深色与浅色主题、44 px 与 24 px 各档下都清晰可辨。`Icons/svg/` 下是矢量原件，`Icons/png/` 是对应的 144 × 144 位图，给不认 SVG 的旧客户端兜底。
+全部 43 枚图标为自制，统一 48 × 48 画布。其中 36 枚为符号图标：圆角方形底、桃粉渐变（`#F0A8C0 → #E58BA8`）、白色符号，成组摆放时颜色与造型统一；另有 7 枚地区旗帜（中国、香港、日本、美国、新加坡、台湾、韩国）按 3:2 旗帜比例等比绘制：旗面本身即图标，不加底板、不透明留白，统一 44 × 29.33、圆角 4、极细描边界定白底旗面，因此在深色与浅色主题、44 px 与 24 px 各档下都清晰可辨。`Icons/svg/` 下是矢量原件，`Icons/png/` 是对应的 144 × 144 位图，给不认 SVG 的旧客户端兜底。
 
 <table>
 <tr>
 <td align="center" width="14.28%"><img src="Icons/svg/Proxy.svg" width="44" height="44" alt="主控"><br><sub>主控</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Auto.svg" width="44" height="44" alt="自动"><br><sub>自动</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Smart.svg" width="44" height="44" alt="智能选择"><br><sub>智能选择</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Static.svg" width="44" height="44" alt="手动"><br><sub>手动</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/RoundRobin.svg" width="44" height="44" alt="负载均衡"><br><sub>负载均衡</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Stack.svg" width="44" height="44" alt="漏网之鱼"><br><sub>漏网之鱼</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/China.svg" width="44" height="44" alt="直连"><br><sub>直连</sub></td>
-<td align="center" width="14.28%"><img src="Icons/svg/Global.svg" width="44" height="44" alt="全局"><br><sub>全局</sub></td>
 </tr>
 <tr>
+<td align="center" width="14.28%"><img src="Icons/svg/Global.svg" width="44" height="44" alt="全局"><br><sub>全局</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Server.svg" width="44" height="44" alt="自建"><br><sub>自建</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/HongKong.svg" width="44" height="44" alt="香港"><br><sub>香港</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Japan.svg" width="44" height="44" alt="日本"><br><sub>日本</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/America.svg" width="44" height="44" alt="美国"><br><sub>美国</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Singapore.svg" width="44" height="44" alt="新加坡"><br><sub>新加坡</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Taiwan.svg" width="44" height="44" alt="台湾"><br><sub>台湾</sub></td>
-<td align="center" width="14.28%"><img src="Icons/svg/WorldMap.svg" width="44" height="44" alt="其他节点"><br><sub>其他节点</sub></td>
 </tr>
 <tr>
+<td align="center" width="14.28%"><img src="Icons/svg/WorldMap.svg" width="44" height="44" alt="其他节点"><br><sub>其他节点</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Korea.svg" width="44" height="44" alt="韩国"><br><sub>韩国</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Available.svg" width="44" height="44" alt="低倍率"><br><sub>低倍率</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Airport.svg" width="44" height="44" alt="高倍率"><br><sub>高倍率</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Home.svg" width="44" height="44" alt="家宽"><br><sub>家宽</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Bypass.svg" width="44" height="44" alt="链式落地"><br><sub>链式落地</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/YouTube.svg" width="44" height="44" alt="YouTube"><br><sub>YouTube</sub></td>
-<td align="center" width="14.28%"><img src="Icons/svg/Google.svg" width="44" height="44" alt="Google"><br><sub>Google</sub></td>
 </tr>
 <tr>
+<td align="center" width="14.28%"><img src="Icons/svg/Google.svg" width="44" height="44" alt="Google"><br><sub>Google</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/OpenAI.svg" width="44" height="44" alt="AI"><br><sub>AI</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/GitHub.svg" width="44" height="44" alt="GitHub"><br><sub>GitHub</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Microsoft.svg" width="44" height="44" alt="Microsoft"><br><sub>Microsoft</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Apple.svg" width="44" height="44" alt="Apple"><br><sub>Apple</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Telegram.svg" width="44" height="44" alt="Telegram"><br><sub>Telegram</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Twitter.svg" width="44" height="44" alt="Twitter"><br><sub>Twitter</sub></td>
-<td align="center" width="14.28%"><img src="Icons/svg/Reddit.svg" width="44" height="44" alt="Reddit"><br><sub>Reddit</sub></td>
 </tr>
 <tr>
+<td align="center" width="14.28%"><img src="Icons/svg/Reddit.svg" width="44" height="44" alt="Reddit"><br><sub>Reddit</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Meta.svg" width="44" height="44" alt="Meta"><br><sub>Meta</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Line.svg" width="44" height="44" alt="Line"><br><sub>Line</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/TikTok.svg" width="44" height="44" alt="TikTok"><br><sub>TikTok</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Steam.svg" width="44" height="44" alt="Steam"><br><sub>Steam</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Netflix.svg" width="44" height="44" alt="Netflix"><br><sub>Netflix</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Spotify.svg" width="44" height="44" alt="Spotify"><br><sub>Spotify</sub></td>
-<td align="center" width="14.28%"><img src="Icons/svg/Emby.svg" width="44" height="44" alt="Emby"><br><sub>Emby</sub></td>
 </tr>
 <tr>
+<td align="center" width="14.28%"><img src="Icons/svg/Emby.svg" width="44" height="44" alt="Emby"><br><sub>Emby</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/PikPak.svg" width="44" height="44" alt="PikPak"><br><sub>PikPak</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Fcm.svg" width="44" height="44" alt="FCM"><br><sub>FCM</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Bitcoin.svg" width="44" height="44" alt="加密"><br><sub>加密</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/PayPal.svg" width="44" height="44" alt="PayPal"><br><sub>PayPal</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Patreon.svg" width="44" height="44" alt="Patreon"><br><sub>Patreon</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/EHentai.svg" width="44" height="44" alt="EHentai"><br><sub>EHentai</sub></td>
+</tr>
+<tr>
 <td align="center" width="14.28%"><img src="Icons/svg/AdBlock.svg" width="44" height="44" alt="广告拦截"><br><sub>广告拦截</sub></td>
 </tr>
 </table>
@@ -266,7 +269,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 │   ├── FlClashConcord.md           FlClash（Concord 内核）使用说明
 │   └── DNSProcessingFlow.md        DNS 处理流程说明
 ├── Icons
-│   ├── svg                         42 枚矢量图标
+│   ├── svg                         43 枚矢量图标
 │   └── png                         144 × 144 位图，供旧客户端使用
 ├── Rules                           少量随仓库分发的规则文件
 ├── Image                           文档示意图（矢量，本项目自绘）
@@ -298,13 +301,13 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 ## 来源与授权
 
 - 脚本与配置的原始实现来自 [AIsouler/MyClash](https://github.com/AIsouler/MyClash)，以 MIT 协议发布。本仓库是该实现的镜像维护版本，`LICENSE` 保留原作者的版权声明。
-- 42 枚图标、`Image/` 下的示意图，以及本文档的文字，均为本项目原创，随仓库一同以 MIT 协议提供。
+- 43 枚图标、`Image/` 下的示意图，以及本文档的文字，均为本项目原创，随仓库一同以 MIT 协议提供。
 - 仓库内不含任何客户端截图、他人图片或第三方素材；示意图全部是矢量自绘。
 - 可自由使用、修改、再分发，保留 `LICENSE` 中的版权声明即可。
 
 ### 哪些内容取自原作者
 
-同步基线为上游提交 [`5149edf`](https://github.com/AIsouler/MyClash/commit/5149edf74c4efa45e241b5ac813657e585e6e7c6)（2026-12-12）。除图标外，下列内容全部来自原作者：
+同步基线为上游提交 [`2b4815d`](https://github.com/AIsouler/MyClash/commit/2b4815d4d59ef2c713611bede168645dcecc48ee)（2026-12-18）。除图标外，下列内容全部来自原作者：
 
 | 路径 | 说明 |
 | --- | --- |
@@ -327,11 +330,11 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 
 ### 本项目原创部分
 
-`Icons/svg/` 42 枚矢量图标、`Icons/png/` 42 枚位图、`Image/` 下的示意图，以及本文档的全部文字。
+`Icons/svg/` 43 枚矢量图标、`Icons/png/` 43 枚位图、`Image/` 下的示意图，以及本文档的全部文字。
 
 ## 特别鸣谢
 
-- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 515 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
+- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 526 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
 - 感谢原项目贡献者 **Mugzx**、**litesme**、**Whisht**、**LancelotRar**，以及所有提交 issue、PR 与使用反馈的老师。
 - 感谢原项目致谢过的上游项目：[dahaha-365/YaNet](https://github.com/dahaha-365/YaNet)、[YiXuanZX/rules](https://github.com/YiXuanZX/rules)、[appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)、[Koolson/Qure](https://github.com/Koolson/Qure)。
 - 感谢 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 提供内核，[chen08209/concord](https://github.com/chen08209/concord) 提供 Concord 内核，[appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) 提供图形化管理客户端。
