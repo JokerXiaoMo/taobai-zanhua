@@ -39,7 +39,7 @@
 
 | 内核 | 适用客户端 | 覆写脚本 | 成品配置 |
 | --- | --- | --- | --- |
-| mihomo | 绝大多数 mihomo 内核客户端 | [`mihomoScript.js`](Script/mihomoScript.js) / [`Script.js`](Script/Script.js) | [`mihomoConfig.yaml`](Config/mihomoConfig.yaml) / [`mihomoConfigLite.yaml`](Config/mihomoConfigLite.yaml) |
+| mihomo | 绝大多数 mihomo 内核客户端 | [`mihomoScript.js`](Script/mihomoScript.js) / [`mihomoScriptLite.js`](Script/mihomoScriptLite.js) | [`mihomoConfig.yaml`](Config/mihomoConfig.yaml) / [`mihomoConfigLite.yaml`](Config/mihomoConfigLite.yaml) |
 | Concord | FlClash 新内核 | [`concordScript.js`](Script/concordScript.js) / [`concordScriptLite.js`](Script/concordScriptLite.js) | [`concordConfig.yaml`](Config/concordConfig.yaml) / [`concordConfigLite.yaml`](Config/concordConfigLite.yaml) |
 
 Concord 是 [FlClash](https://github.com/chen08209/FlClash) 换用的新内核，以 Rust 重写、直接读取 mihomo 配置，但并非所有参数都会被读取——有些写法会让整份配置被拒绝。所以 concord 版单独维护，已经剔除了它不认的键。
@@ -59,7 +59,7 @@ Concord 是 [FlClash](https://github.com/chen08209/FlClash) 换用的新内核�
 | 成品配置 · 全量 | `Config/mihomoConfig.yaml` | `Config/concordConfig.yaml` | 想直接导入就能用，不需要自动分组 |
 | 成品配置 · 精简 | `Config/mihomoConfigLite.yaml` | `Config/concordConfigLite.yaml` | 同上，但只留常用分流，配置更短 |
 | 覆写脚本 · 全量 | `Script/mihomoScript.js` | `Script/concordScript.js` | 有自己的机场订阅，希望节点自动归类 |
-| 覆写脚本 · 精简 | `Script/Script.js` | `Script/concordScriptLite.js` | 同上，但只保留常用分流，配置更短 |
+| 覆写脚本 · 精简 | `Script/mihomoScriptLite.js` | `Script/concordScriptLite.js` | 同上，但只保留常用分流，配置更短 |
 
 两个版本的分组逻辑完全一致，差别只在分流组的数量：全量版 47 个策略组、23 个分流组；精简版 28 个策略组，分流组只保留 Google、AI、Telegram、Steam 与 AdBlock。
 
@@ -191,7 +191,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/mihomoSc
 **覆写脚本 · 精简**（配合你自己的机场订阅使用）
 
 ```
-https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/Script.js
+https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/mihomoScriptLite.js
 ```
 
 ### Concord 内核（FlClash 新内核）
@@ -262,7 +262,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 │   └── concordConfigLite.yaml      Concord 精简版配置，28 个策略组
 ├── Script
 │   ├── mihomoScript.js             mihomo 全量版覆写脚本
-│   ├── Script.js                   mihomo 精简版覆写脚本
+│   ├── mihomoScriptLite.js       mihomo 精简版覆写脚本
 │   ├── concordScript.js            Concord 全量版覆写脚本
 │   └── concordScriptLite.js        Concord 精简版覆写脚本
 ├── Docs
@@ -307,11 +307,11 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 
 ### 哪些内容取自原作者
 
-同步基线为上游提交 [`2b4815d`](https://github.com/AIsouler/MyClash/commit/2b4815d4d59ef2c713611bede168645dcecc48ee)（2026-12-18）。除图标外，下列内容全部来自原作者：
+同步基线为上游提交 [`9fbf8ce`](https://github.com/AIsouler/MyClash/commit/9fbf8ce88cee2ec98c0f4be0e2b5128540c5430c)（2026-12-20）。除图标外，下列内容全部来自原作者：
 
 | 路径 | 说明 |
 | --- | --- |
-| `Script/mihomoScript.js`、`Script/Script.js` | 覆写脚本的全部逻辑、注释与配置项。**唯一改动**：「脚本链接」与 `iconBaseUrl` 两行改为指向本仓库 |
+| `Script/mihomoScript.js`、`Script/mihomoScriptLite.js` | 覆写脚本的全部逻辑、注释与配置项。**唯一改动**：「脚本链接」与 `iconBaseUrl` 两行改为指向本仓库 |
 | `Script/concordScript.js`、`Script/concordScriptLite.js` | Concord（FlClash 新内核）版覆写脚本。**唯一改动**：同上 |
 | `Config/mihomoConfig.yaml`、`Config/mihomoConfigLite.yaml` | 成品配置的全部内容。**唯一改动**：各策略组 `icon` 字段与「配置链接」一行改为指向本仓库图标目录 |
 | `Config/concordConfig.yaml`、`Config/concordConfigLite.yaml` | Concord 版成品配置。**唯一改动**：同上 |
@@ -334,7 +334,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 
 ## 特别鸣谢
 
-- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 526 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
+- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 529 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
 - 感谢原项目贡献者 **Mugzx**、**litesme**、**Whisht**、**LancelotRar**，以及所有提交 issue、PR 与使用反馈的老师。
 - 感谢原项目致谢过的上游项目：[dahaha-365/YaNet](https://github.com/dahaha-365/YaNet)、[YiXuanZX/rules](https://github.com/YiXuanZX/rules)、[appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)、[Koolson/Qure](https://github.com/Koolson/Qure)。
 - 感谢 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 提供内核，[chen08209/concord](https://github.com/chen08209/concord) 提供 Concord 内核，[appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) 提供图形化管理客户端。
