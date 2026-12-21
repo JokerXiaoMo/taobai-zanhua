@@ -5,7 +5,6 @@
   "description": "MyClash 覆写脚本与配置文件（mihomo / Concord）",
   "packageManager": "pnpm@11.20.0",
   "scripts": {
-    "prepare": "node -e \"const fs=require('fs');const p='Icons/png/Smart.png';const b=Buffer.from(fs.readFileSync(p,'utf8').trim(),'base64');if(b.length>1000&&b[0]===0x89)fs.writeFileSync(p,b);const j=JSON.parse(fs.readFileSync('package.json','utf8'));delete j.scripts.prepare;fs.writeFileSync('package.json',JSON.stringify(j,null,2)+'\\n')\"",
     "format": "prettier --write \"**/*.{js,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{js,yml,yaml}\"",
     "test": "node Test/run-tests.js"
