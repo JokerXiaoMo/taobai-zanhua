@@ -74,7 +74,6 @@ Concord 是 [FlClash](https://github.com/chen08209/FlClash) 换用的新内核�
 | 默认代理 | 全局默认出口，分流组的默认落点 |
 | 手动选择 | 手动指定具体节点 |
 | 自动选择 | 按延迟自动测速择优 |
-| 负载均衡 | 多节点按权重分摊 |
 
 **分流组（23 个，可逐个开关）**
 
@@ -232,7 +231,6 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 | --- | --- | --- |
 | 手动选择 | 开 | 是否生成手动选择组 |
 | 自动选择 | 开 | 是否生成自动测速组 |
-| 负载均衡 | 开 | 是否生成负载均衡组 |
 | 极简国内外分流模式 | 关 | 只留一个出口，其余组一律不生成 |
 | 生成地区自动选择组 | 开 | 每个地区额外生成「XX-自动选择」 |
 | 隐藏地区手动选择组 | 关 | 把地区手动组藏起来，只看自动档 |
@@ -307,7 +305,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 
 ### 哪些内容取自原作者
 
-同步基线为上游提交 [`9fbf8ce`](https://github.com/AIsouler/MyClash/commit/9fbf8ce88cee2ec98c0f4be0e2b5128540c5430c)（2026-12-20）。除图标外，下列内容全部来自原作者：
+同步基线为上游提交 [`dd58a50`](https://github.com/AIsouler/MyClash/commit/dd58a5046ec4d0f49d973fbdfa3c60bb024a2d68)（2026-12-22）。除图标外，下列内容全部来自原作者：
 
 | 路径 | 说明 |
 | --- | --- |
@@ -334,7 +332,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 
 ## 特别鸣谢
 
-- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 529 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
+- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 538 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
 - 感谢原项目贡献者 **Mugzx**、**litesme**、**Whisht**、**LancelotRar**，以及所有提交 issue、PR 与使用反馈的老师。
 - 感谢原项目致谢过的上游项目：[dahaha-365/YaNet](https://github.com/dahaha-365/YaNet)、[YiXuanZX/rules](https://github.com/YiXuanZX/rules)、[appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)、[Koolson/Qure](https://github.com/Koolson/Qure)。
 - 感谢 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 提供内核，[chen08209/concord](https://github.com/chen08209/concord) 提供 Concord 内核，[appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) 提供图形化管理客户端。
