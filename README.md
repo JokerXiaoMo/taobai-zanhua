@@ -73,7 +73,7 @@ Concord 是 [FlClash](https://github.com/chen08209/FlClash) 换用的新内核�
 | --- | --- |
 | 默认代理 | 全局默认出口，分流组的默认落点 |
 | 手动选择 | 手动指定具体节点 |
-| 自动选择 | 按延迟自动测速择优 |
+| 自动选择 / 智能选择 | mihomo 版按延迟自动测速择优；Concord 版用智能选择（Smart） |
 
 **分流组（23 个，可逐个开关）**
 
@@ -83,7 +83,7 @@ FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · St
 
 香港 · 日本 · 美国 · 新加坡 · 台湾 · 韩国
 
-每个地区组可再分出「XX-自动选择」，也可以把手动选择组隐藏起来，只留下自动档。地区组也能单独关闭：关掉之后该地区的节点会并回「其他节点」，不再单独成组。
+每个地区组可再分出「XX-自动选择」（mihomo 版）或「XX-智能选择」（Concord 版），也可以把手动选择组隐藏起来，只留下自动档。地区组也能单独关闭：关掉之后该地区的节点会并回「其他节点」，不再单独成组。
 
 **倍率与属性组（3 个）**
 
@@ -230,9 +230,9 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 | 开关 | 默认 | 作用 |
 | --- | --- | --- |
 | 手动选择 | 开 | 是否生成手动选择组 |
-| 自动选择 | 开 | 是否生成自动测速组 |
+| 自动选择 / 智能选择 | 开 | mihomo 版是否生成自动测速组；Concord 版是否生成智能选择组 |
 | 极简国内外分流模式 | 关 | 只留一个出口，其余组一律不生成 |
-| 生成地区自动选择组 | 开 | 每个地区额外生成「XX-自动选择」 |
+| 生成地区自动选择组 / 生成地区智能选择组 | 开 | 每个地区额外生成「XX-自动选择」（mihomo 版）或「XX-智能选择」（Concord 版） |
 | 隐藏地区手动选择组 | 关 | 把地区手动组藏起来，只看自动档 |
 | 生成高低倍率组 | 开 | 生成低倍率 / 高倍率组 |
 | 生成家宽节点组 | 开 | 生成家宽（住宅 / 原生 IP）组 |
@@ -305,7 +305,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 
 ### 哪些内容取自原作者
 
-同步基线为上游提交 [`dd58a50`](https://github.com/AIsouler/MyClash/commit/dd58a5046ec4d0f49d973fbdfa3c60bb024a2d68)（2026-12-22）。除图标外，下列内容全部来自原作者：
+同步基线为上游提交 [`2babc16`](https://github.com/AIsouler/MyClash/commit/2babc167617cfafd4021c12323b59fb05dd04818)（2026-12-24）。除图标外，下列内容全部来自原作者：
 
 | 路径 | 说明 |
 | --- | --- |
@@ -332,7 +332,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 
 ## 特别鸣谢
 
-- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 538 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
+- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 543 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
 - 感谢原项目贡献者 **Mugzx**、**litesme**、**Whisht**、**LancelotRar**，以及所有提交 issue、PR 与使用反馈的老师。
 - 感谢原项目致谢过的上游项目：[dahaha-365/YaNet](https://github.com/dahaha-365/YaNet)、[YiXuanZX/rules](https://github.com/YiXuanZX/rules)、[appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)、[Koolson/Qure](https://github.com/Koolson/Qure)。
 - 感谢 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 提供内核，[chen08209/concord](https://github.com/chen08209/concord) 提供 Concord 内核，[appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) 提供图形化管理客户端。

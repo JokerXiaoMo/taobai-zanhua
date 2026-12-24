@@ -15,7 +15,6 @@
 const ruleOptionsEnable = {
   // 基础策略组
   手动选择: true, // 是否启用手动选择策略组
-  自动选择: true, // 是否启用自动选择策略组
   智能选择: true, // 是否启用智能选择策略组
 
   // 以下为分流策略配置
@@ -34,7 +33,6 @@ const ruleOptionsEnable = {
 
   // 以下为非分流策略配置
   极简国内外分流模式: false, // 是否启用极简国内外分流模式
-  生成地区自动选择组: true, // 是否生成地区自动选择策略组
   生成地区智能选择组: true, // 是否生成地区智能选择策略组
   隐藏地区手动选择组: false, // 是否隐藏地区手动选择策略组
   生成高低倍率组: true, // 是否生成低倍率/高倍率策略组
@@ -177,7 +175,7 @@ const rateNodeGroupDefinitions = [
   {
     name: lowRateGroupName,
     regex:
-      /^(?!.*(?:剩|期)).*(?:(?<![\d.])0(\.[0-5]|[*×✕✖⨯⨉x倍]))|(?:[*×✕✖⨯⨉x]0)|^(?!.*(?:客户端|软件)).*下载|低倍|免费|实验性|(?<![A-Za-z])free(?![A-Za-z])/i,
+      /^(?!.*(?:剩|期)).*(?:(?<![\d.])0(\.[0-5]|[*×✕✖⨯⨉x倍]))|(?:[*×✕✖⨯⨉x]0(?!\.))|^(?!.*(?:客户端|软件)).*下载|低倍|实验性|(?<![A-Za-z])free(?![A-Za-z])/i,
     icon: `${iconBaseUrl}Available.svg`,
   },
   {
@@ -291,11 +289,6 @@ const baseRuleProviders = {
     url: `${ruleSetBaseUrl}geosite/cn.mrs`,
     path: './ruleset/cn.mrs',
   },
-  douyin: {
-    ...domainRuleProviderBase,
-    url: `${ruleSetBaseUrl}geosite/douyin.mrs`,
-    path: './ruleset/douyin.mrs',
-  },
 };
 
 // 策略组公共配置
@@ -312,25 +305,13 @@ const selectBaseOption = {
   type: 'select',
 };
 
-// url-test策略组通用配置
-const urlTestBaseOption = {
-  ...groupBaseOption,
-  type: 'url-test',
-  interval: 600,
-  lazy: true,
-  tolerance: 50,
-  'exclude-type': 'direct',
-  icon: `${iconBaseUrl}Auto.svg`,
-  hidden: true,
-};
-
 // 智能选择（Smart）策略组通用配置
 const smartBaseOption = {
   ...groupBaseOption,
   type: 'smart',
   interval: 600,
   lazy: true,
-  tolerance: 50,
+  tolerance: 30,
   'exclude-type': 'direct',
   icon: `${iconBaseUrl}Smart.svg`,
   hidden: true,
@@ -343,12 +324,6 @@ const baseGroups = [
     baseOption: selectBaseOption,
     includeAll: true,
     icon: `${iconBaseUrl}Static.svg`,
-  },
-  {
-    name: '自动选择',
-    baseOption: urlTestBaseOption,
-    includeAll: true,
-    icon: `${iconBaseUrl}Auto.svg`,
   },
   {
     name: '智能选择',
@@ -635,49 +610,41 @@ function filterAndNormalizeProxies(config) {
 // ---构建地区组和倍率组---
 
 /**
- * 构建节点策略组（地区/倍率/家宽/其他），可附带自动选择组与智能选择（Smart）组
+ * 构建节点策略组（地区/倍率/家宽/其他），可附带智能选择（Smart）组
  *
  * @param {string} name 策略组名称
  * @param {string} icon 策略组图标 URL
  * @param {string[]} proxies 组内代理节点名称列表
  */
 function createNodeGroup(name, icon, proxies) {
-  const generateAutoSelectEnabled = ruleOptionsEnable.生成地区自动选择组;
   const generateSmartSelectEnabled = ruleOptionsEnable.生成地区智能选择组;
   const hideManualSelectGroupEnabled = ruleOptionsEnable.隐藏地区手动选择组;
 
-  const urlTestName = `${name}-自动选择`;
-  const smartName = `${name}-智能选择`;
-  const nestedProxies = [];
-  const nestedGroups = [];
-
   if (generateSmartSelectEnabled) {
-    nestedProxies.push(smartName);
-    nestedGroups.push({
-      ...smartBaseOption,
-      name: smartName,
-      proxies,
-    });
+    const smartName = `${name}-智能选择`;
+    return [
+      {
+        ...selectBaseOption,
+        name,
+        icon,
+        proxies: [smartName, ...proxies],
+        hidden: hideManualSelectGroupEnabled,
+      },
+      {
+        ...smartBaseOption,
+        name: smartName,
+        proxies,
+      },
+    ];
   }
-
-  if (generateAutoSelectEnabled) {
-    nestedProxies.push(urlTestName);
-    nestedGroups.push({
-      ...urlTestBaseOption,
-      name: urlTestName,
-      proxies,
-    });
-  }
-
   return [
     {
       ...selectBaseOption,
       name,
       icon,
-      proxies: [...nestedProxies, ...proxies],
+      proxies,
       hidden: hideManualSelectGroupEnabled,
     },
-    ...nestedGroups,
   ];
 }
 
@@ -825,7 +792,6 @@ function buildFunctionalGroups(filteredProxies, generatedNodeGroups, customInfo)
       : null;
 
   if (minimalModeEnabled) {
-    const autoSelectGroupEnabled = ruleOptionsEnable.自动选择;
     const smartSelectGroupEnabled = ruleOptionsEnable.智能选择;
 
     const smartSelectGroup = {
@@ -838,19 +804,8 @@ function buildFunctionalGroups(filteredProxies, generatedNodeGroups, customInfo)
     const defaultGroup = {
       ...selectBaseOption,
       name: '默认代理',
-      proxies: [
-        ...allProxyNames,
-        ...(smartSelectGroupEnabled ? ['智能选择'] : []),
-        ...(autoSelectGroupEnabled ? ['自动选择'] : []),
-      ],
+      proxies: [...allProxyNames, ...(smartSelectGroupEnabled ? ['智能选择'] : [])],
       icon: `${iconBaseUrl}Proxy.svg`,
-    };
-
-    const autoSelectGroup = {
-      ...urlTestBaseOption,
-      name: '自动选择',
-      proxies: allProxyNames,
-      hidden: true,
     };
 
     const directGroup = {
@@ -869,7 +824,6 @@ function buildFunctionalGroups(filteredProxies, generatedNodeGroups, customInfo)
         ...customNodeGroupNames,
         ...(chainGroup ? [chainGroup.name] : []),
         ...(smartSelectGroupEnabled ? [smartSelectGroup.name] : []),
-        ...(autoSelectGroupEnabled ? [autoSelectGroup.name] : []),
         '直连',
       ],
       icon: `${iconBaseUrl}Global.svg`,
@@ -877,11 +831,7 @@ function buildFunctionalGroups(filteredProxies, generatedNodeGroups, customInfo)
 
     return {
       globalGroup,
-      functionalGroups: [
-        defaultGroup,
-        ...(smartSelectGroupEnabled ? [smartSelectGroup] : []),
-        ...(autoSelectGroupEnabled ? [autoSelectGroup] : []),
-      ],
+      functionalGroups: [defaultGroup, ...(smartSelectGroupEnabled ? [smartSelectGroup] : [])],
       functionalRules: [],
       functionalIpRules: [],
       priorityRules: [],
@@ -1322,6 +1272,29 @@ const chinaDns = ['223.5.5.5#DIRECT', '119.29.29.29#DIRECT'];
 const foreignDns = ['1.1.1.1#默认代理', 'https://dns.google/dns-query#默认代理'];
 const defaultDns = ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://1.12.12.12/dns-query#DIRECT'];
 const proxyServerDns = ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://doh.pub/dns-query#DIRECT'];
+
+/**
+ * 构建分流组域名规则集的 DNS 策略：将 foreignDns 的代理后缀替换为对应分流组，
+ * 以 rule-set:<规则集名> 为键写入 nameserver-policy；仅包含已启用的分流组，
+ * 极简国内外分流模式、包含直连节点的分流组与拒绝类分流组（如 AdBlock）不写入
+ */
+function buildRuleSetDnsPolicy() {
+  if (ruleOptionsEnable.极简国内外分流模式) return {};
+
+  const foreignDnsWithoutSuffix = foreignDns.map((dns) => stripDnsSuffix(dns));
+  const ruleSetDnsPolicy = {};
+
+  for (const svc of serviceConfigs) {
+    if (svc.reject || svc.direct || !ruleOptionsEnable[svc.name] || !svc.providers) continue;
+
+    const groupDns = foreignDnsWithoutSuffix.map((dns) => `${dns}#${svc.name}`);
+    for (const [providerName, provider] of Object.entries(svc.providers)) {
+      if (provider.behavior === 'domain') ruleSetDnsPolicy[`rule-set:${providerName}`] = groupDns;
+    }
+  }
+
+  return ruleSetDnsPolicy;
+}
 
 /**
  * hosts 匹配优先级：精确 > +. > . > *（同级按出现顺序）
@@ -1974,7 +1947,7 @@ function buildDnsAndHostsConfig(config, filteredProxies) {
     'nameserver-policy': {
       '*': 'system',
       'rule-set:private': 'system',
-      'rule-set:douyin': ['180.184.1.1#DIRECT', '180.184.2.2#DIRECT'],
+      ...buildRuleSetDnsPolicy(),
       'rule-set:cn': chinaDns,
     },
     'direct-nameserver': chinaDns,
@@ -1987,12 +1960,6 @@ function buildDnsAndHostsConfig(config, filteredProxies) {
 
     // 解决谷歌商店无法下载的问题
     'services.googleapis.cn': 'services.googleapis.com',
-
-    // 屏蔽哔哩哔哩PCDN，解决访问视频/直播卡顿问题
-    '+.mcdn.bilivideo.com': ['0.0.0.0'],
-    '+.mcdn.bilivideo.cn': ['0.0.0.0'],
-    '+.edge.mountaintoys.cn': ['0.0.0.0'],
-    '+.h2.smtcdns.net': ['0.0.0.0'],
   };
 
   return { dns, hosts, proxies: mappedProxies };

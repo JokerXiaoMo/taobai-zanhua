@@ -1,7 +1,7 @@
 #  ---------说明---------
 #  mihomo配置（精简版）
 #  作者：AIsouler
-#  原仓库：https://github.com/AIsouler/MyClash
+#  原仓库：https://github.com/JokerXiaoMo/taobai-zanhua
 #  配置链接：https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Config/mihomoConfigLite.yaml
 #  友情推荐，非常好用、省电且内存占用低的代理软件：https://github.com/appshubcc/Bettbox
 #  ---------------------
@@ -91,7 +91,6 @@ dns:
   nameserver-policy:
     '*': 'system'
     'rule-set:private': 'system'
-    'rule-set:douyin': ['180.184.1.1#DIRECT', '180.184.2.2#DIRECT']
     'rule-set:cn': *chinaDNS
   direct-nameserver: *chinaDNS
   direct-nameserver-follow-policy: true
@@ -102,12 +101,6 @@ hosts:
 
   # 解决谷歌商店无法下载的问题
   'services.googleapis.cn': 'services.googleapis.com'
-
-  # 屏蔽哔哩哔哩PCDN，解决访问视频卡顿/直播问题
-  '+.mcdn.bilivideo.com': ['0.0.0.0']
-  '+.mcdn.bilivideo.cn': ['0.0.0.0']
-  '+.edge.mountaintoys.cn': ['0.0.0.0']
-  '+.h2.smtcdns.net': ['0.0.0.0']
 
 ntp:
   enable: true
@@ -247,11 +240,6 @@ rule-providers:
     url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/cn.mrs'
     path: './ruleset/cn.mrs'
     path-in-bundle: 'geo/geosite/cn.mrs'
-  douyin:
-    <<: *rule_providers_domain
-    url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/douyin.mrs'
-    path: './ruleset/douyin.mrs'
-    path-in-bundle: 'geo/geosite/douyin.mrs'
 
 # --- 策略组 (Proxy Groups) ---
 
@@ -274,7 +262,7 @@ group_common_auto:
     empty-fallback: REJECT,
     url: 'https://captive.apple.com',
     lazy: true,
-    tolerance: 50,
+    tolerance: 30,
     include-all: true,
     exclude-type: 'direct',
     icon: 'https://fastly.jsdelivr.net/gh/JokerXiaoMo/taobai-zanhua@main/Icons/svg/Auto.svg',
@@ -334,7 +322,7 @@ SG_filter: &SG_filter { filter: '(?i)(🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP
 TW_filter: &TW_filter { filter: '(?i)(🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan)' }
 low_filter:
   &low_filter {
-    filter: '(?i)(^(?!.*(?:剩|期)).*(?:(?<![\d.])0(\.[0-5]|[*×✕✖⨯⨉x倍]))|(?:[*×✕✖⨯⨉x]0)|^(?!.*(?:客户端|软件)).*下载|低倍|免费|实验性|(?<![A-Za-z])free(?![A-Za-z]))',
+    filter: '(?i)(^(?!.*(?:剩|期)).*(?:(?<![\d.])0(\.[0-5]|[*×✕✖⨯⨉x倍]))|(?:[*×✕✖⨯⨉x]0(?!\.))|^(?!.*(?:客户端|软件)).*下载|低倍|实验性|(?<![A-Za-z])free(?![A-Za-z]))',
   }
 high_filter:
   &high_filter {
