@@ -46,7 +46,7 @@ Concord 是 [FlClash](https://github.com/chen08209/FlClash) 换用的新内核�
 
 > 上表是文件位置，**不是订阅链接**。要导入到客户端，请取下方「[导入](#导入)」里对应内核那一段的四条链接。
 
-与 mihomo 的行为差异、导入步骤和配套设置，见 **[FlClash（Concord 内核）使用说明](Docs/FlClashConcord.md)**。
+导入步骤见下方「导入」一节；与 mihomo 的行为差异、告警含义等兼容性细节，见 **[FlClash（Concord 内核）兼容性说明](Docs/FlClashConcord.md)**。
 
 ---
 
@@ -219,7 +219,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordScriptLite.js
 ```
 
-> 怎么选：成品配置直接导入即用；覆写脚本用于覆写你手上的机场订阅，请勿用它去覆写手写的配置。导入后记得关掉客户端的 DNS 覆写选项，否则 DNS 分流会被客户端接管，和配置里的设定打架。Concord 版还要求把「网络 → 覆写项」里的 DNS 与 TUN 覆写留空，细节见 [Concord 使用说明](Docs/FlClashConcord.md)。
+> 怎么选：成品配置直接导入即用；覆写脚本用于覆写你手上的机场订阅，请勿用它去覆写手写的配置。导入后记得关掉客户端的 DNS 覆写选项，否则 DNS 分流会被客户端接管，和配置里的设定打架。Concord 版还要求把「网络 → 覆写项」里的 DNS 与 TUN 覆写留空，细节见 [Concord 兼容性说明](Docs/FlClashConcord.md)。
 
 ---
 
@@ -264,7 +264,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 │   ├── concordScript.js            Concord 全量版覆写脚本
 │   └── concordScriptLite.js        Concord 精简版覆写脚本
 ├── Docs
-│   ├── FlClashConcord.md           FlClash（Concord 内核）使用说明
+│   ├── FlClashConcord.md           FlClash（Concord 内核）兼容性说明
 │   └── DNSProcessingFlow.md        DNS 处理流程说明
 ├── Icons
 │   ├── svg                         43 枚矢量图标
@@ -305,7 +305,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 
 ### 哪些内容取自原作者
 
-同步基线为上游提交 [`2babc16`](https://github.com/AIsouler/MyClash/commit/2babc167617cfafd4021c12323b59fb05dd04818)（2026-12-24）。除图标外，下列内容全部来自原作者：
+同步基线为上游提交 [`8267508`](https://github.com/AIsouler/MyClash/commit/82675083db8da029b9b61c4b32179054a19bf59c)（2026-12-25）。除图标外，下列内容全部来自原作者：
 
 | 路径 | 说明 |
 | --- | --- |
@@ -313,7 +313,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 | `Script/concordScript.js`、`Script/concordScriptLite.js` | Concord（FlClash 新内核）版覆写脚本。**唯一改动**：同上 |
 | `Config/mihomoConfig.yaml`、`Config/mihomoConfigLite.yaml` | 成品配置的全部内容。**唯一改动**：各策略组 `icon` 字段与「配置链接」一行改为指向本仓库图标目录 |
 | `Config/concordConfig.yaml`、`Config/concordConfigLite.yaml` | Concord 版成品配置。**唯一改动**：同上 |
-| `Docs/FlClashConcord.md`、`Docs/DNSProcessingFlow.md` | FlClash（Concord 内核）使用说明、DNS 处理流程说明。**唯一改动**：文内链接改为指向本仓库 |
+| `Docs/FlClashConcord.md`、`Docs/DNSProcessingFlow.md` | FlClash（Concord 内核）兼容性说明、DNS 处理流程说明。**唯一改动**：文内链接改为指向本仓库 |
 | `Rules/` | 随仓库分发的规则文件 |
 | `Test/` | 脚本测试套件 |
 | `.github/workflows/`、`.prettierrc.json`、`package.json`、`pnpm-*` | 自动化流程与工程配置（含格式化与测试脚本） |
@@ -332,7 +332,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 
 ## 特别鸣谢
 
-- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 543 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
+- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 545 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
 - 感谢原项目贡献者 **Mugzx**、**litesme**、**Whisht**、**LancelotRar**，以及所有提交 issue、PR 与使用反馈的老师。
 - 感谢原项目致谢过的上游项目：[dahaha-365/YaNet](https://github.com/dahaha-365/YaNet)、[YiXuanZX/rules](https://github.com/YiXuanZX/rules)、[appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)、[Koolson/Qure](https://github.com/Koolson/Qure)。
 - 感谢 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 提供内核，[chen08209/concord](https://github.com/chen08209/concord) 提供 Concord 内核，[appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) 提供图形化管理客户端。
