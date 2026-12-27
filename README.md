@@ -20,7 +20,7 @@
 ## 它想解决的四件事
 
 **一、节点一团乱麻**
-订阅里几十上百个节点，名字长短不一、地区混杂、倍率不明。脚本会按识别规则把它们归入香港 / 日本 / 美国 / 新加坡 / 台湾 / 韩国六个地区，再按倍率与住宅属性单独拆出低倍率、高倍率、家宽三组，剩下的收进「其他节点」。
+订阅里几十上百个节点，名字长短不一、地区混杂、倍率不明。脚本会按识别规则把它们归入香港 / 日本 / 美国 / 新加坡 / 台湾 / 韩国六个地区，再按倍率与住宅属性单独拆出低倍率、高倍率、家宽三组，剩下的收进「其他节点」；这些地区、倍率与家宽组统一归为节点策略组，可各自单独开关，输出节点名前还会清掉零宽等不可见字符，免得面板里看着别扭。
 
 **二、DNS 被机场私有化**
 越来越多机场用私有 DNS 解析自家节点域名，甚至用 hosts 把域名指到回环地址，普通覆写手段直接失效。脚本会接管节点域名的解析路径，避免解析失败或被导向劣质线路。
@@ -305,7 +305,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 
 ### 哪些内容取自原作者
 
-同步基线为上游提交 [`8267508`](https://github.com/AIsouler/MyClash/commit/82675083db8da029b9b61c4b32179054a19bf59c)（2026-12-25）。除图标外，下列内容全部来自原作者：
+同步基线为上游提交 [`96d4958`](https://github.com/AIsouler/MyClash/commit/96d495892349020dede0d743e95e7c5dfd52babb)（2026-12-26）。除图标外，下列内容全部来自原作者：
 
 | 路径 | 说明 |
 | --- | --- |
@@ -332,7 +332,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 
 ## 特别鸣谢
 
-- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 545 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
+- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 548 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
 - 感谢原项目贡献者 **Mugzx**、**litesme**、**Whisht**、**LancelotRar**，以及所有提交 issue、PR 与使用反馈的老师。
 - 感谢原项目致谢过的上游项目：[dahaha-365/YaNet](https://github.com/dahaha-365/YaNet)、[YiXuanZX/rules](https://github.com/YiXuanZX/rules)、[appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)、[Koolson/Qure](https://github.com/Koolson/Qure)。
 - 感谢 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 提供内核，[chen08209/concord](https://github.com/chen08209/concord) 提供 Concord 内核，[appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) 提供图形化管理客户端。
