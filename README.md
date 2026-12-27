@@ -20,7 +20,7 @@
 ## 它想解决的四件事
 
 **一、节点一团乱麻**
-订阅里几十上百个节点，名字长短不一、地区混杂、倍率不明。脚本会按识别规则把它们归入香港 / 日本 / 美国 / 新加坡 / 台湾 / 韩国六个地区，再按倍率与住宅属性单独拆出低倍率、高倍率、家宽三组，剩下的收进「其他节点」；这些地区、倍率与家宽组统一归为节点策略组，可各自单独开关，输出节点名前还会清掉零宽等不可见字符，免得面板里看着别扭。
+订阅里几十上百个节点，名字长短不一、地区混杂、倍率不明。脚本会按识别规则把它们归入香港 / 日本 / 美国 / 新加坡 / 中国台湾 / 韩国六个地区，再按倍率与住宅属性单独拆出低倍率、高倍率、家宽三组，剩下的收进「其他节点」；这些地区、倍率与家宽组统一归为节点策略组，可各自单独开关，输出节点名前还会清掉零宽等不可见字符，免得面板里看着别扭。
 
 **二、DNS 被机场私有化**
 越来越多机场用私有 DNS 解析自家节点域名，甚至用 hosts 把域名指到回环地址，普通覆写手段直接失效。脚本会接管节点域名的解析路径，避免解析失败或被导向劣质线路。
@@ -81,7 +81,7 @@ FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · St
 
 **地区组（6 个，韩国默认不启用）**
 
-香港 · 日本 · 美国 · 新加坡 · 台湾 · 韩国
+香港 · 日本 · 美国 · 新加坡 · 中国台湾 · 韩国
 
 每个地区组可再分出「XX-自动选择」（mihomo 版）或「XX-智能选择」（Concord 版），也可以把手动选择组隐藏起来，只留下自动档。地区组也能单独关闭：关掉之后该地区的节点会并回「其他节点」，不再单独成组。
 
@@ -97,7 +97,7 @@ FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · St
 
 ## 图标体系
 
-全部 43 枚图标为自制，统一 48 × 48 画布。其中 36 枚为符号图标：圆角方形底、桃粉渐变（`#F0A8C0 → #E58BA8`）、白色符号，成组摆放时颜色与造型统一；另有 7 枚地区旗帜（中国、香港、日本、美国、新加坡、台湾、韩国）按 3:2 旗帜比例等比绘制：旗面本身即图标，不加底板、不透明留白，统一 44 × 29.33、圆角 4、极细描边界定白底旗面，因此在深色与浅色主题、44 px 与 24 px 各档下都清晰可辨。`Icons/svg/` 下是矢量原件，`Icons/png/` 是对应的 144 × 144 位图，给不认 SVG 的旧客户端兜底。
+全部 43 枚图标为自制，统一 48 × 48 画布。其中 36 枚为符号图标：圆角方形底、桃粉渐变（`#F0A8C0 → #E58BA8`）、白色符号，成组摆放时颜色与造型统一；另有 7 枚地区旗帜（中国、香港、日本、美国、新加坡、中国台湾、韩国）按 3:2 旗帜比例等比绘制：旗面本身即图标，不加底板、不透明留白，统一 44 × 29.33、圆角 4、极细描边界定白底旗面，因此在深色与浅色主题、44 px 与 24 px 各档下都清晰可辨。`Icons/svg/` 下是矢量原件，`Icons/png/` 是对应的 144 × 144 位图，给不认 SVG 的旧客户端兜底。
 
 <table>
 <tr>
@@ -116,7 +116,7 @@ FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · St
 <td align="center" width="14.28%"><img src="Icons/svg/Japan.svg" width="44" height="44" alt="日本"><br><sub>日本</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/America.svg" width="44" height="44" alt="美国"><br><sub>美国</sub></td>
 <td align="center" width="14.28%"><img src="Icons/svg/Singapore.svg" width="44" height="44" alt="新加坡"><br><sub>新加坡</sub></td>
-<td align="center" width="14.28%"><img src="Icons/svg/Taiwan.svg" width="44" height="44" alt="台湾"><br><sub>台湾</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Taiwan.svg" width="44" height="44" alt="中国台湾"><br><sub>中国台湾</sub></td>
 </tr>
 <tr>
 <td align="center" width="14.28%"><img src="Icons/svg/WorldMap.svg" width="44" height="44" alt="其他节点"><br><sub>其他节点</sub></td>
