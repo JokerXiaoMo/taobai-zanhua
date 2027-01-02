@@ -4,7 +4,7 @@
 
 # 桃白簪花
 
-面向 **mihomo（Clash Meta）** 与 **Concord** 两套内核的配置整理方案：四份覆写脚本 + 四份成品配置，把机场订阅里的节点重新编排成结构清晰、开箱可用的策略组体系。
+面向 **mihomo（Clash Meta）** 与 **Concord** 两套内核的配置整理方案：四份覆写脚本 + 两份成品配置，把机场订阅里的节点重新编排成结构清晰、开箱可用的策略组体系。
 
 它的取舍只有两句话：
 
@@ -20,7 +20,7 @@
 ## 它想解决的四件事
 
 **一、节点一团乱麻**
-订阅里几十上百个节点，名字长短不一、地区混杂、倍率不明。脚本会按识别规则把它们归入香港 / 日本 / 美国 / 新加坡 / 中国台湾 / 韩国六个地区，再按倍率与住宅属性单独拆出低倍率、高倍率、家宽三组，剩下的收进「其他节点」；这些地区、倍率与家宽组统一归为节点策略组，可各自单独开关，输出节点名前还会清掉零宽等不可见字符，免得面板里看着别扭。
+订阅里几十上百个节点，名字长短不一、地区混杂、倍率不明。脚本会按识别规则把它们归入香港 / 日本 / 美国 / 新加坡 / 中国台湾等地区（韩国、英国、法国、德国、加拿大、澳大利亚、俄罗斯、印度、马来西亚默认不启用，可按需打开），再按倍率与住宅属性单独拆出低倍率、高倍率、家宽三组，剩下的收进「其他节点」；这些地区、倍率与家宽组统一归为节点策略组，可各自单独开关，输出节点名前还会清掉零宽等不可见字符，免得面板里看着别扭。
 
 **二、DNS 被机场私有化**
 越来越多机场用私有 DNS 解析自家节点域名，甚至用 hosts 把域名指到回环地址，普通覆写手段直接失效。脚本会接管节点域名的解析路径，避免解析失败或被导向劣质线路。
@@ -39,12 +39,12 @@
 
 | 内核 | 适用客户端 | 覆写脚本 | 成品配置 |
 | --- | --- | --- | --- |
-| mihomo | 绝大多数 mihomo 内核客户端 | [`mihomoScript.js`](Script/mihomoScript.js) / [`mihomoScriptLite.js`](Script/mihomoScriptLite.js) | [`mihomoConfig.yaml`](Config/mihomoConfig.yaml) / [`mihomoConfigLite.yaml`](Config/mihomoConfigLite.yaml) |
-| Concord | FlClash 新内核 | [`concordScript.js`](Script/concordScript.js) / [`concordScriptLite.js`](Script/concordScriptLite.js) | [`concordConfig.yaml`](Config/concordConfig.yaml) / [`concordConfigLite.yaml`](Config/concordConfigLite.yaml) |
+| mihomo | 绝大多数 mihomo 内核客户端 | [`mihomoScript.js`](Script/mihomoScript.js) / [`mihomoScriptLite.js`](Script/mihomoScriptLite.js) | [`mihomoConfig.yaml`](Config/mihomoConfig.yaml) |
+| Concord | FlClash 新内核 | [`concordScript.js`](Script/concordScript.js) / [`concordScriptLite.js`](Script/concordScriptLite.js) | [`concordConfig.yaml`](Config/concordConfig.yaml) |
 
 Concord 是 [FlClash](https://github.com/chen08209/FlClash) 换用的新内核，以 Rust 重写、直接读取 mihomo 配置，但并非所有参数都会被读取——有些写法会让整份配置被拒绝。所以 concord 版单独维护，已经剔除了它不认的键。
 
-> 上表是文件位置，**不是订阅链接**。要导入到客户端，请取下方「[导入](#导入)」里对应内核那一段的四条链接。
+> 上表是文件位置，**不是订阅链接**。要导入到客户端，请取下方「[导入](#导入)」里对应内核那一段的链接。
 
 导入步骤见下方「导入」一节；与 mihomo 的行为差异、告警含义等兼容性细节，见 **[FlClash（Concord 内核）兼容性说明](Docs/FlClashConcord.md)**。
 
@@ -57,11 +57,10 @@ Concord 是 [FlClash](https://github.com/chen08209/FlClash) 换用的新内核�
 | 用法 | mihomo | Concord | 适合谁 |
 | --- | --- | --- | --- |
 | 成品配置 · 全量 | `Config/mihomoConfig.yaml` | `Config/concordConfig.yaml` | 想直接导入就能用，不需要自动分组 |
-| 成品配置 · 精简 | `Config/mihomoConfigLite.yaml` | `Config/concordConfigLite.yaml` | 同上，但只留常用分流，配置更短 |
 | 覆写脚本 · 全量 | `Script/mihomoScript.js` | `Script/concordScript.js` | 有自己的机场订阅，希望节点自动归类 |
 | 覆写脚本 · 精简 | `Script/mihomoScriptLite.js` | `Script/concordScriptLite.js` | 同上，但只保留常用分流，配置更短 |
 
-两个版本的分组逻辑完全一致，差别只在分流组的数量：全量版 47 个策略组、23 个分流组；精简版 28 个策略组，分流组只保留 Google、AI、Telegram、Steam 与 AdBlock。
+成品配置为全量版（39 个策略组）；覆写脚本分全量与精简两档，分组逻辑一致，精简版分流组只保留 Google、AI、Telegram、Steam 与 AdBlock。全量版另有 8 个分流组（Cloudflare、Reddit、Line、PikPak、Crypto、PayPal、EHentai、Patreon）默认关闭，需要时在开关里打开。
 
 ---
 
@@ -75,13 +74,13 @@ Concord 是 [FlClash](https://github.com/chen08209/FlClash) 换用的新内核�
 | 手动选择 | 手动指定具体节点 |
 | 自动选择 / 智能选择 | mihomo 版按延迟自动测速择优；Concord 版用智能选择（Smart） |
 
-**分流组（23 个，可逐个开关）**
+**分流组（24 个，可逐个开关，其中 8 个默认关闭）**
 
-FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · Steam · TikTok · Twitter · Reddit · Meta · Line · Netflix · Emby · PikPak · Spotify · Crypto · PayPal · Patreon · EHentai · AdBlock
+FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · Steam · TikTok · Twitter · Meta · Netflix · Emby · Spotify · AdBlock（默认开）；Cloudflare · Reddit · Line · PikPak · Crypto · PayPal · EHentai · Patreon（默认关）
 
-**地区组（6 个，韩国默认不启用）**
+**地区组（14 个，韩国及新增 8 个默认不启用）**
 
-香港 · 日本 · 美国 · 新加坡 · 中国台湾 · 韩国
+香港 · 日本 · 美国 · 新加坡 · 中国台湾（默认开）；韩国 · 英国 · 法国 · 德国 · 加拿大 · 澳大利亚 · 俄罗斯 · 印度 · 马来西亚（默认关）
 
 每个地区组可再分出「XX-自动选择」（mihomo 版）或「XX-智能选择」（Concord 版），也可以把手动选择组隐藏起来，只留下自动档。地区组也能单独关闭：关掉之后该地区的节点会并回「其他节点」，不再单独成组。
 
@@ -97,7 +96,7 @@ FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · St
 
 ## 图标体系
 
-全部 43 枚图标为自制，统一 48 × 48 画布。其中 36 枚为符号图标：圆角方形底、桃粉渐变（`#F0A8C0 → #E58BA8`）、白色符号，成组摆放时颜色与造型统一；另有 7 枚地区旗帜（中国、香港、日本、美国、新加坡、中国台湾、韩国）按 3:2 旗帜比例等比绘制：旗面本身即图标，不加底板、不透明留白，统一 44 × 29.33、圆角 4、极细描边界定白底旗面，因此在深色与浅色主题、44 px 与 24 px 各档下都清晰可辨。`Icons/svg/` 下是矢量原件，`Icons/png/` 是对应的 144 × 144 位图，给不认 SVG 的旧客户端兜底。
+全部 52 枚图标为自制，统一 48 × 48 画布。其中 37 枚为符号图标：圆角方形底、桃粉渐变（`#F0A8C0 → #E58BA8`）、白色符号，成组摆放时颜色与造型统一；另有 15 枚地区旗帜（中国、香港、日本、美国、新加坡、中国台湾、韩国、英国、法国、德国、加拿大、澳大利亚、俄罗斯、印度、马来西亚）按 3:2 旗帜比例等比绘制：旗面本身即图标，不加底板、不透明留白，统一 44 × 29.33、圆角 4、极细描边界定白底旗面，因此在深色与浅色主题、44 px 与 24 px 各档下都清晰可辨。`Icons/svg/` 下是矢量原件，`Icons/png/` 是对应的 144 × 144 位图，给不认 SVG 的旧客户端兜底。
 
 <table>
 <tr>
@@ -156,6 +155,17 @@ FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · St
 </tr>
 <tr>
 <td align="center" width="14.28%"><img src="Icons/svg/AdBlock.svg" width="44" height="44" alt="广告拦截"><br><sub>广告拦截</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Cloudflare.svg" width="44" height="44" alt="Cloudflare"><br><sub>Cloudflare</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/UnitedKingdom.svg" width="44" height="44" alt="英国"><br><sub>英国</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/France.svg" width="44" height="44" alt="法国"><br><sub>法国</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Germany.svg" width="44" height="44" alt="德国"><br><sub>德国</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Canada.svg" width="44" height="44" alt="加拿大"><br><sub>加拿大</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Australia.svg" width="44" height="44" alt="澳大利亚"><br><sub>澳大利亚</sub></td>
+</tr>
+<tr>
+<td align="center" width="14.28%"><img src="Icons/svg/Russia.svg" width="44" height="44" alt="俄罗斯"><br><sub>俄罗斯</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/India.svg" width="44" height="44" alt="印度"><br><sub>印度</sub></td>
+<td align="center" width="14.28%"><img src="Icons/svg/Malaysia.svg" width="44" height="44" alt="马来西亚"><br><sub>马来西亚</sub></td>
 </tr>
 </table>
 
@@ -173,12 +183,6 @@ FCM · YouTube · Google · AI · GitHub · Microsoft · Apple · Telegram · St
 
 ```
 https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Config/mihomoConfig.yaml
-```
-
-**成品配置 · 精简**
-
-```
-https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Config/mihomoConfigLite.yaml
 ```
 
 **覆写脚本 · 全量**（配合你自己的机场订阅使用）
@@ -199,12 +203,6 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/mihomoSc
 
 ```
 https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Config/concordConfig.yaml
-```
-
-**成品配置 · 精简**
-
-```
-https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Config/concordConfigLite.yaml
 ```
 
 **覆写脚本 · 全量**（扩展模式要切到「脚本模式」）
@@ -234,6 +232,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 | 极简国内外分流模式 | 关 | 只留一个出口，其余组一律不生成 |
 | 生成地区自动选择组 / 生成地区智能选择组 | 开 | 每个地区额外生成「XX-自动选择」（mihomo 版）或「XX-智能选择」（Concord 版） |
 | 隐藏地区手动选择组 | 关 | 把地区手动组藏起来，只看自动档 |
+| 合并订阅时区分节点组 | 关 | Bettbox 合并订阅时给节点组名追加配置名称，避免不同配置的节点组互相覆盖 |
 | 生成高低倍率组 | 开 | 生成低倍率 / 高倍率组 |
 | 生成家宽节点组 | 开 | 生成家宽（住宅 / 原生 IP）组 |
 | 分流组添加所有节点 | 关 | 分流组是否直接挂全部节点，而非只引地区组 |
@@ -245,7 +244,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 | 代理 IPV6 优先 | 关 | 节点统一走 IPv6（与 IPv4 优先互斥） |
 | 链式代理 | 关 | 自定义节点作为落地，经中转组转发 |
 
-23 个分流组各自也有独立开关，按需关掉不用的即可，规则里对应的条目会一起消失。
+24 个分流组各自也有独立开关，按需关掉不用的即可，规则里对应的条目会一起消失。
 
 ---
 
@@ -254,10 +253,8 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 ```
 .
 ├── Config
-│   ├── mihomoConfig.yaml           mihomo 全量版配置，47 个策略组
-│   ├── mihomoConfigLite.yaml       mihomo 精简版配置，28 个策略组
-│   ├── concordConfig.yaml          Concord 全量版配置，47 个策略组
-│   └── concordConfigLite.yaml      Concord 精简版配置，28 个策略组
+│   ├── mihomoConfig.yaml           mihomo 全量版配置，39 个策略组
+│   └── concordConfig.yaml          Concord 全量版配置，39 个策略组
 ├── Script
 │   ├── mihomoScript.js             mihomo 全量版覆写脚本
 │   ├── mihomoScriptLite.js       mihomo 精简版覆写脚本
@@ -267,7 +264,7 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 │   ├── FlClashConcord.md           FlClash（Concord 内核）兼容性说明
 │   └── DNSProcessingFlow.md        DNS 处理流程说明
 ├── Icons
-│   ├── svg                         43 枚矢量图标
+│   ├── svg                         52 枚矢量图标
 │   └── png                         144 × 144 位图，供旧客户端使用
 ├── Rules                           少量随仓库分发的规则文件
 ├── Image                           文档示意图（矢量，本项目自绘）
@@ -299,20 +296,20 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 ## 来源与授权
 
 - 脚本与配置的原始实现来自 [AIsouler/MyClash](https://github.com/AIsouler/MyClash)，以 MIT 协议发布。本仓库是该实现的镜像维护版本，`LICENSE` 保留原作者的版权声明。
-- 43 枚图标、`Image/` 下的示意图，以及本文档的文字，均为本项目原创，随仓库一同以 MIT 协议提供。
+- 52 枚图标、`Image/` 下的示意图，以及本文档的文字，均为本项目原创，随仓库一同以 MIT 协议提供。
 - 仓库内不含任何客户端截图、他人图片或第三方素材；示意图全部是矢量自绘。
 - 可自由使用、修改、再分发，保留 `LICENSE` 中的版权声明即可。
 
 ### 哪些内容取自原作者
 
-同步基线为上游提交 [`96d4958`](https://github.com/AIsouler/MyClash/commit/96d495892349020dede0d743e95e7c5dfd52babb)（2026-12-26）。除图标外，下列内容全部来自原作者：
+同步基线为上游提交 [`2b13587`](https://github.com/AIsouler/MyClash/commit/2b135874ab201bfdaa4cc98e2993454b69534500)（2027-01-01）。除图标外，下列内容全部来自原作者：
 
 | 路径 | 说明 |
 | --- | --- |
 | `Script/mihomoScript.js`、`Script/mihomoScriptLite.js` | 覆写脚本的全部逻辑、注释与配置项。**唯一改动**：「脚本链接」与 `iconBaseUrl` 两行改为指向本仓库 |
 | `Script/concordScript.js`、`Script/concordScriptLite.js` | Concord（FlClash 新内核）版覆写脚本。**唯一改动**：同上 |
-| `Config/mihomoConfig.yaml`、`Config/mihomoConfigLite.yaml` | 成品配置的全部内容。**唯一改动**：各策略组 `icon` 字段与「配置链接」一行改为指向本仓库图标目录 |
-| `Config/concordConfig.yaml`、`Config/concordConfigLite.yaml` | Concord 版成品配置。**唯一改动**：同上 |
+| `Config/mihomoConfig.yaml` | 成品配置的全部内容。**唯一改动**：各策略组 `icon` 字段与「配置链接」一行改为指向本仓库图标目录 |
+| `Config/concordConfig.yaml` | Concord 版成品配置。**唯一改动**：同上 |
 | `Docs/FlClashConcord.md`、`Docs/DNSProcessingFlow.md` | FlClash（Concord 内核）兼容性说明、DNS 处理流程说明。**唯一改动**：文内链接改为指向本仓库 |
 | `Rules/` | 随仓库分发的规则文件 |
 | `Test/` | 脚本测试套件 |
@@ -328,11 +325,11 @@ https://raw.githubusercontent.com/JokerXiaoMo/taobai-zanhua/main/Script/concordS
 
 ### 本项目原创部分
 
-`Icons/svg/` 43 枚矢量图标、`Icons/png/` 43 枚位图、`Image/` 下的示意图，以及本文档的全部文字。
+`Icons/svg/` 52 枚矢量图标、`Icons/png/` 43 枚位图（新增 9 枚的位图待补）、`Image/` 下的示意图，以及本文档的全部文字。
 
 ## 特别鸣谢
 
-- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 548 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
+- 感谢原作者 **AIsouler** 创建并持续维护 [MyClash](https://github.com/AIsouler/MyClash)（截至同步基线累计 566 次提交）。本仓库的脚本逻辑、分流方案与配置体系全部来自其工作成果，这里只是换了图标外观。
 - 感谢原项目贡献者 **Mugzx**、**litesme**、**Whisht**、**LancelotRar**，以及所有提交 issue、PR 与使用反馈的老师。
 - 感谢原项目致谢过的上游项目：[dahaha-365/YaNet](https://github.com/dahaha-365/YaNet)、[YiXuanZX/rules](https://github.com/YiXuanZX/rules)、[appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)、[Koolson/Qure](https://github.com/Koolson/Qure)。
 - 感谢 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 提供内核，[chen08209/concord](https://github.com/chen08209/concord) 提供 Concord 内核，[appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) 提供图形化管理客户端。

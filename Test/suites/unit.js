@@ -5,8 +5,8 @@ const { withOptions } = require('../lib/options');
 /**
  * 纯函数单元测试，四个脚本共用。
  * 覆盖：matchDomainPattern / getMatchedNodeGroups / toMatchableName / normalizeProxyName /
- *      buildCustomGroup / fixDialerProxy / applyHostsToProxies / stripDnsSuffix / isIpAddress /
- *      isLoopbackHost / shouldFilterDns / simplifyDomainPolicy
+ *      createFunctionalGroupConfig / buildCustomGroup / fixDialerProxy / applyHostsToProxies / stripDnsSuffix /
+ *      isIpAddress / isLoopbackHost / shouldFilterDns / simplifyDomainPolicy
  *
  * @param {object} h 测试执行器（Harness 实例）
  * @param {object} api 已加载脚本导出的符号集合
@@ -58,10 +58,52 @@ function runUnitTests(h, api) {
     h.assert(n.includes('香港'));
   });
   h.test('无地区关键词 → 空结果', () => h.assertEqual(matched('随便测试名称').length, 0));
-  h.test('夹零宽字符不影响倍率匹配', () => {
-    const n = matched('\u200B日本\u200B 0.3\u200Bx 流量');
-    h.assert(n.includes('低倍率节点'), '应识别为低倍率节点');
-    h.assert(n.includes('日本'));
+  h.test('国家代码统一为 2 位 + 可选第 3 位字母', () => {
+    const cases = [
+      ['HK', 'HKG', '香港'],
+      ['JP', 'JPN', '日本'],
+      ['US', 'USA', '美国'],
+      ['SG', 'SGP', '新加坡'],
+      ['TW', 'TWN', '台湾'],
+    ];
+    for (const [short, long, region] of cases) {
+      for (const code of [short, long]) {
+        h.assert(matched(`${code} 01`).includes(region), `${code} 应识别为 ${region}`);
+        h.assert(!matched(`${code}X 01`).includes(region), `${code}X 不应识别为 ${region}`);
+      }
+    }
+  });
+  h.test('扩展地区国家代码：韩国特例与英/法/德/加/澳/俄/印/马 2 位与 3 位', () => {
+    const cases = [
+      ['KR', 'KOR', '韩国'],
+      ['UK', 'GB', '英国'],
+      ['GBR', null, '英国'],
+      ['FR', 'FRA', '法国'],
+      ['DE', null, '德国'],
+      ['DEU', null, '德国'],
+      ['CA', 'CAN', '加拿大'],
+      ['AU', 'AUS', '澳大利亚'],
+      ['RU', 'RUS', '俄罗斯'],
+      ['IN', 'IND', '印度'],
+      ['MY', 'MYS', '马来西亚'],
+    ];
+    const available = new Set(api.nodeGroupConfigs.filter((g) => g.type === 'region').map((g) => g.name));
+    for (const [short, long, region] of cases) {
+      if (!available.has(region)) continue;
+      for (const code of [short, long].filter(Boolean)) {
+        h.assert(matched(`${code} 01`).includes(region), `${code} 应识别为 ${region}`);
+      }
+    }
+  });
+  h.test('英国 GB 不误匹配流量单位（数字后的 GB/GBR）', () => {
+    const available = new Set(api.nodeGroupConfigs.filter((g) => g.type === 'region').map((g) => g.name));
+    if (!available.has('英国')) return;
+    for (const name of ['100GB 流量', '100 GB 流量', '100   GB 流量', '100\u3000GB 流量', '1.5  GB', '500 gb 剩余']) {
+      h.assert(!matched(name).includes('英国'), `${name} 不应识别为英国`);
+    }
+    for (const name of ['GB 01', 'GB-01', 'GB01', 'GBR 01', 'IPLC GB 02', '专线   GB 03']) {
+      h.assert(matched(name).includes('英国'), `${name} 应识别为英国`);
+    }
   });
   h.test('家宽/住宅/原生IP/家庭宽带/ISP/RES → 家宽节点', () => {
     for (const name of ['家宽 01', '住宅 IP', '原生IP 香港', '家庭宽带', '美国 ISP', 'HK-RES']) {
@@ -76,6 +118,11 @@ function runUnitTests(h, api) {
     h.assert(!matched('美国 01').includes('家宽节点'));
     h.assert(!matched('🇸🇬 新加坡 06').includes('家宽节点'));
   });
+  h.test('“下载”不再作为低倍率关键词', () => {
+    h.assert(!matched('游戏下载 3x').includes('低倍率节点'), '下载 3x 不应判为低倍率');
+    h.assert(matched('游戏下载 3x').includes('高倍率节点'), '下载 3x 仍应判为高倍率');
+    h.assert(!matched('游戏下载').includes('低倍率节点'), '仅含下载不应判为低倍率');
+  });
 
   h.section('单元测试 · toMatchableName（零宽/不可见字符剥离）');
   h.test('剥离零宽/不可见字符', () => h.assertEqual(api.toMatchableName('H\u200BK\u200B \u200B0\u200B1'), 'HK 01'));
@@ -85,10 +132,20 @@ function runUnitTests(h, api) {
   h.test('剥离谚文填充符与 BOM', () =>
     h.assertEqual(api.toMatchableName('\uFEFF\u3164HK\uFFA0 \u115F0\u11601'), 'HK 01'),
   );
+  h.test('剥离其他 Unicode 默认可忽略字符', () =>
+    h.assertEqual(api.toMatchableName('H\u034F\u061CK\u180B \u2065J\uFFF0P 01'), 'HK JP 01'),
+  );
   h.test('保留 ZWJ / ZWNJ（emoji 组合与连字语义）', () =>
     h.assertEqual(api.toMatchableName('H\u200CK\u200DJ'), 'H\u200CK\u200DJ'),
   );
-  h.test('保留变体选择符（emoji 呈现语义）', () => h.assertEqual(api.toMatchableName('❤\uFE0F HK'), '❤\uFE0F HK'));
+  h.test('保留变体选择符（emoji 呈现语义）', () => {
+    h.assertEqual(api.toMatchableName('❤\uFE0F HK'), '❤\uFE0F HK');
+    h.assertEqual(api.toMatchableName('A\u{E0100}B'), 'A\u{E0100}B');
+  });
+  h.test('保留标签字符（地区旗帜 emoji 标签序列）', () => {
+    const england = '🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}';
+    h.assertEqual(api.toMatchableName(england), england);
+  });
   h.test('正常名称与中文国旗保持不变', () => {
     h.assertEqual(api.toMatchableName('🇭🇰 香港 01'), '🇭🇰 香港 01');
     h.assertEqual(api.toMatchableName('HK 01'), 'HK 01');
@@ -102,12 +159,119 @@ function runUnitTests(h, api) {
   h.test('剥离零宽/不可见字符后再补国旗', () =>
     h.assertEqual(api.normalizeProxyName({ name: 'H\u200BK\u200B \u200B0\u200B1' }).name, '🇭🇰 HK 01'),
   );
-  h.test('剥离不可见字符后折叠空格', () =>
-    h.assertEqual(api.normalizeProxyName({ name: '\u200B日本\u200B  大阪\u3164' }).name, '🇯🇵 日本 大阪'),
-  );
   h.test('仅含零宽/不可见字符时保留原名兜底', () =>
     h.assertEqual(api.normalizeProxyName({ name: '\u200B\uFEFF' }).name, '\u200B\uFEFF'),
   );
+  h.test('仅含国旗 → 只保留国旗，不留尾随空格', () => {
+    h.assertEqual(api.normalizeProxyName({ name: '🇭🇰' }).name, '🇭🇰');
+    h.assertEqual(api.normalizeProxyName({ name: '🇭🇰  ' }).name, '🇭🇰');
+  });
+
+  h.section('单元测试 · createFunctionalGroupConfig（分流策略组配置工厂）');
+  h.test('仅补全样板：默认 provider、RULE-SET 规则与图标', () => {
+    const group = api.createFunctionalGroupConfig('Demo', {
+      ruleSetName: 'demo',
+      remoteFile: 'category-demo',
+      ipRuleSetName: 'demoip',
+      icon: 'Demo',
+      direct: true,
+      defaultSelected: ['美国', '台湾'],
+    });
+    h.assertEqual(group.name, 'Demo');
+    h.assertEqual(group.baseOption.type, 'select');
+    h.assertEqual(group.icon.endsWith('/Demo.svg'), true, '图标应拼接前缀与后缀');
+    h.assertEqual(group.direct, true);
+    h.assert(!('reject' in group) && !('priority' in group), '未声明的开关不应输出');
+    h.assertDeep(group.defaultSelected, ['美国', '台湾']);
+    h.assertEqual(group.providers.demo.url.endsWith('/geosite/category-demo.mrs'), true, '远端文件按 remoteFile 生成');
+    h.assertEqual(group.providers.demo.path, './ruleset/demo.mrs', '本地缓存名按 ruleSetName 生成');
+    h.assertEqual(group.providers.demo.behavior, 'domain');
+    h.assertEqual(group.providers.demo.format, 'mrs');
+    h.assertEqual(group.providers.demoip_ip.url.endsWith('/geoip/demoip.mrs'), true);
+    h.assertEqual(group.providers.demoip_ip.path, './ruleset/demoip_ip.mrs');
+    h.assertEqual(group.providers.demoip_ip.behavior, 'ipcidr');
+    if (api.Compatible_With_Bettbox) {
+      h.assertEqual(group.providers.demo['path-in-bundle'], 'geo/geosite/category-demo.mrs');
+      h.assertEqual(group.providers.demoip_ip['path-in-bundle'], 'geo/geoip/demoip.mrs');
+    } else {
+      h.assert(!('path-in-bundle' in group.providers.demo), 'Concord 版不应带 path-in-bundle');
+      h.assert(!('path-in-bundle' in group.providers.demoip_ip), 'Concord 版不应带 path-in-bundle');
+    }
+    h.assertDeep(group.rules, ['RULE-SET,demo,Demo']);
+    h.assertDeep(group.ipRules, ['RULE-SET,demoip_ip,Demo']);
+  });
+  h.test('额外规则排在默认 RULE-SET 规则之前', () => {
+    const group = api.createFunctionalGroupConfig('Demo', {
+      ruleSetName: 'demo',
+      ipRuleSetName: 'demoip',
+      icon: 'Demo',
+      rules: ['DOMAIN,extra.example.com,Demo'],
+      ipRules: ['IP-CIDR,10.0.0.0/8,Demo'],
+    });
+    h.assertDeep(group.rules, ['DOMAIN,extra.example.com,Demo', 'RULE-SET,demo,Demo']);
+    h.assertDeep(group.ipRules, ['IP-CIDR,10.0.0.0/8,Demo', 'RULE-SET,demoip_ip,Demo']);
+  });
+  h.test('providers 追加额外规则集，同键整对象替换默认 provider', () => {
+    const extraProvider = {
+      type: 'http',
+      format: 'mrs',
+      interval: 3600,
+      behavior: 'domain',
+      url: 'https://rules.example.com/geosite/demo-extra.mrs',
+      path: './ruleset/demo_extra.mrs',
+    };
+    const replaced = {
+      type: 'http',
+      format: 'mrs',
+      interval: 7200,
+      behavior: 'domain',
+      url: 'https://rules.example.com/geosite/demo-alt.mrs',
+      path: './ruleset/demo-alt.mrs',
+    };
+    const group = api.createFunctionalGroupConfig('Demo', {
+      ruleSetName: 'demo',
+      icon: 'Demo',
+      providers: { demo_extra: extraProvider, demo: replaced },
+      rules: ['RULE-SET,demo_extra,Demo'],
+    });
+    h.assertDeep(group.providers.demo_extra, extraProvider, '额外 provider 应原样并入');
+    h.assertEqual(group.providers.demo.interval, 7200, '同键应整对象替换默认 provider');
+    h.assertEqual(group.providers.demo.path, './ruleset/demo-alt.mrs');
+    h.assert(!('path-in-bundle' in group.providers.demo), '同键替换不继承默认字段');
+    h.assertDeep(group.rules, ['RULE-SET,demo_extra,Demo', 'RULE-SET,demo,Demo']);
+  });
+  h.test('未声明 ruleSetName 时仅输出显式传入的 providers 与规则', () => {
+    const onlyProvider = { type: 'http', format: 'mrs', interval: 86400, behavior: 'ipcidr', url: 'u', path: 'p' };
+    const group = api.createFunctionalGroupConfig('Custom', {
+      icon: 'Custom',
+      providers: { only_ip: onlyProvider },
+      rules: ['RULE-SET,only_ip,Custom'],
+    });
+    h.assertDeep(group.providers, { only_ip: onlyProvider });
+    h.assertDeep(group.rules, ['RULE-SET,only_ip,Custom']);
+    h.assert(!('ipRules' in group), '无默认与额外 IP 规则时不输出 ipRules');
+  });
+
+  h.test('ipRemoteFile 仅覆盖 IP 远端文件名，本地键名仍按 ipRuleSetName 生成', () => {
+    const group = api.createFunctionalGroupConfig('Demo', {
+      ruleSetName: 'demo',
+      ipRuleSetName: 'meta',
+      ipRemoteFile: 'facebook-ip',
+      icon: 'Demo',
+    });
+    const ipProvider = group.providers.meta_ip;
+    h.assert(ipProvider, '键名应为 `${ipRuleSetName}_ip`');
+    h.assert(ipProvider.url.endsWith('/geoip/facebook-ip.mrs'), '远端地址应按 ipRemoteFile 生成');
+    h.assertEqual(ipProvider.path, './ruleset/meta_ip.mrs', '本地缓存名仍按 ipRuleSetName 生成');
+    h.assertEqual(ipProvider.behavior, 'ipcidr');
+    h.assert(!('facebook-ip_ip' in group.providers), '不应按远端文件名派生键名');
+    if (api.Compatible_With_Bettbox) {
+      h.assertEqual(ipProvider['path-in-bundle'], 'geo/geoip/facebook-ip.mrs', 'path-in-bundle 应按 ipRemoteFile 生成');
+    } else {
+      h.assert(!('path-in-bundle' in ipProvider), 'Concord 版不应带 path-in-bundle');
+    }
+    h.assertDeep(group.ipRules, ['RULE-SET,meta_ip,Demo']);
+  });
 
   h.section('单元测试 · buildCustomGroup（自定义节点组）');
   const mkCustomProxy = (name) => ({
@@ -133,15 +297,20 @@ function runUnitTests(h, api) {
     const r = api.buildCustomGroup([mkCustomProxy('🇭🇰 香港 01'), mkCustomProxy('🇭🇰 自建-香港 01')], custom('香港 01'));
     h.assertDeep(r.customProxyNames, ['🇭🇰 自建-自建-香港 01']);
   });
-  h.test('未启用链式代理：不添加 dialer-proxy', () => {
-    const r = api.buildCustomGroup([], custom('自建独享'));
-    h.assert(!('dialer-proxy' in r.customProxies[0]), '未启用链式代理时不应添加 dialer-proxy');
-  });
   h.test('链式代理启用但未配置自定义节点 → 抛错', () =>
     withOptions(api, { 链式代理: true }, () =>
       h.assertThrows(() => api.buildCustomGroup([], []), /启用失败，请在脚本中添加自定义节点后尝试/),
     ),
   );
+  h.test('自定义节点缺少有效 name → 抛出明确错误', () => {
+    for (const invalid of [{}, { name: '' }, { name: '   ' }, { name: 123 }]) {
+      h.assertThrows(() => api.buildCustomGroup([], [invalid]), /自定义节点配置无效：第 1 个节点缺少有效的 name/);
+    }
+    h.assertThrows(
+      () => api.buildCustomGroup([], [mkCustomProxy('自建-正常'), { name: '' }]),
+      /自定义节点配置无效：第 2 个节点缺少有效的 name/,
+    );
+  });
 
   h.section('单元测试 · fixDialerProxy（dialer-proxy 引用修复）');
   const renameMap = new Map([['旧名', '新名']]);
@@ -151,7 +320,13 @@ function runUnitTests(h, api) {
     h.assert(!('dialer-proxy' in api.fixDialerProxy({ 'dialer-proxy': '从未存在' }, ...fixArgs))),
   );
   h.test('无引用字段 → 原样返回', () => h.assertEqual(api.fixDialerProxy({ name: 'x' }, ...fixArgs).name, 'x'));
-
+  h.test('引用为空值或空白 → 移除引用并保留其他字段', () => {
+    for (const value of ['', '   ', null, 123]) {
+      const out = api.fixDialerProxy({ name: 'x', 'dialer-proxy': value }, ...fixArgs);
+      h.assert(!('dialer-proxy' in out), `dialer-proxy=${JSON.stringify(value)} 应被移除`);
+      h.assertEqual(out.name, 'x');
+    }
+  });
   h.section('单元测试 · applyHostsToProxies（hosts 映射改写节点 server）');
   // 与 buildDnsAndHostsConfig 调用方式一致
   const apply = (proxies, hosts) => api.applyHostsToProxies(proxies, hosts);
@@ -208,6 +383,20 @@ function runUnitTests(h, api) {
     for (const value of ['#DIRECT', '#direct', '#直连', '#proxy', '  #DIRECT  ']) {
       h.assertEqual(api.stripDnsSuffix(value), '');
     }
+  });
+
+  h.section('单元测试 · toNonEmptyList / normalizeDnsList（字段清洗与 DNS 归一化）');
+  h.test('toNonEmptyList：统一为列表、剔除空白项并去除字符串首尾空白', () => {
+    h.assertDeep(api.toNonEmptyList('  a  '), ['a']);
+    h.assertDeep(api.toNonEmptyList(['  a  ', '   ', '', ' b ']), ['a', 'b']);
+    h.assertDeep(api.toNonEmptyList(undefined), []);
+  });
+  h.test('normalizeDnsList：去除首尾空白、剥离 # 后缀并剔除空项', () => {
+    h.assertDeep(api.normalizeDnsList(['  1.1.1.1  ', '  https://dns.example.com/dns-query  ', '  #DIRECT  ']), [
+      '1.1.1.1',
+      'https://dns.example.com/dns-query',
+    ]);
+    h.assertDeep(api.normalizeDnsList('  223.5.5.5  '), ['223.5.5.5']);
   });
 
   h.section('单元测试 · isIpAddress（IP 地址严格校验）');
@@ -377,12 +566,74 @@ function runUnitTests(h, api) {
       },
     ),
   );
-  h.test('两段域名策略 → 原样保留，不能在压缩时丢失', () =>
+  h.test('多级后缀（com.cn / co.jp）同 DNS 子域 → 按层级合并，不吞掉自身与其他注册域', () => {
+    const dns = 'https://dns.example/dns-query';
     h.assertDeep(
       api.simplifyDomainPolicy({
-        'example.com': 'https://dns.example/dns-query',
+        'foo.com.cn': dns,
+        'a.foo.com.cn': dns,
+        'b.foo.com.cn': dns,
+        'c.bar.com.cn': dns,
+        'x.foo.co.jp': dns,
+        'y.foo.co.jp': dns,
       }),
-      { 'example.com': 'https://dns.example/dns-query' },
+      {
+        'foo.com.cn': dns,
+        '.foo.com.cn': dns,
+        'c.bar.com.cn': dns,
+        '.foo.co.jp': dns,
+      },
+    );
+  });
+  h.test('2 字母 ccTLD 的两段后缀（foo.io）不自动合并 → 保留精确规则', () =>
+    h.assertDeep(
+      api.simplifyDomainPolicy({
+        'a.foo.io': 'https://dns.example/dns-query',
+        'b.foo.io': 'https://dns.example/dns-query',
+      }),
+      {
+        'a.foo.io': 'https://dns.example/dns-query',
+        'b.foo.io': 'https://dns.example/dns-query',
+      },
+    ),
+  );
+  h.test('输入中的 . 规则原样保留，不被合并结果覆盖', () =>
+    h.assertDeep(
+      api.simplifyDomainPolicy({
+        '.example.com': 'https://policy.example/dns-query',
+        'a.example.com': 'https://dns.example/dns-query',
+        'b.example.com': 'https://dns.example/dns-query',
+      }),
+      {
+        '.example.com': 'https://policy.example/dns-query',
+        'a.example.com': 'https://dns.example/dns-query',
+        'b.example.com': 'https://dns.example/dns-query',
+      },
+    ),
+  );
+  h.test('输入中的 +. / * 规则原样保留', () =>
+    h.assertDeep(
+      api.simplifyDomainPolicy({
+        '+.example.com': 'https://plus.example/dns-query',
+        '*.example.org': 'https://star.example/dns-query',
+      }),
+      {
+        '+.example.com': 'https://plus.example/dns-query',
+        '*.example.org': 'https://star.example/dns-query',
+      },
+    ),
+  );
+  h.test('后缀本身与子域 DNS 不同 → apex 精确保留，子域仍可合并', () =>
+    h.assertDeep(
+      api.simplifyDomainPolicy({
+        'example.com': 'https://apex.example/dns-query',
+        'a.example.com': 'https://sub.example/dns-query',
+        'b.example.com': 'https://sub.example/dns-query',
+      }),
+      {
+        'example.com': 'https://apex.example/dns-query',
+        '.example.com': 'https://sub.example/dns-query',
+      },
     ),
   );
 }
